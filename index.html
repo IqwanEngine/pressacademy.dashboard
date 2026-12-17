@@ -1,324 +1,492 @@
 <!DOCTYPE html>
 <html lang="ms">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>pressacademy.my | Sedang Dalam Pembinaan</title>
-  <meta name="description" content="pressacademy.my sedang menaik taraf platform template akaun trading. Daftar untuk dimaklumkan semasa pelancaran." />
-  <meta name="theme-color" content="#05070A" />
-  <meta name="robots" content="noindex" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PressAcademy | Ustaz Press</title>
+<meta name="description" content="PressAcademy (Ustaz Press) - pendidikan trading, strategi pasaran, pengurusan risiko dan penjanaan pendapatan secara sistematik." />
+<meta name="theme-color" content="#050505" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<!-- LOGO: tukar laluan fail di sini sahaja (root projek). Dipadankan automatik ke navbar, footer & favicon. -->
+<link rel="icon" id="favicon" href="LOGO%20PRESSACADEMY.jpeg" />
 
-  <style>
-    /* =========================================================
-       DESIGN TOKENS — edit colours here
-       ========================================================= */
-    :root {
-      --bg-0: #05070A;
-      --bg-1: #0A0E17;
-      --blue: #1E6BFF;
-      --blue-2: #3B82F6;
-      --silver: #C0C8D4;
-      --silver-2: #94A3B8;
-      --border: rgba(192, 200, 212, 0.18);
-      --card: rgba(14, 20, 33, 0.62);
-      --ok: #34D399;
-      --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
-    }
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body { margin: 0; min-height: 100%; }
+<style>
+/* ================= TOKENS ================= */
+:root{
+  --bg:#050505; --white:#fff; --silver:#B3B3B3; --muted:#A1A1AA;
+  --glass:rgba(255,255,255,.05); --glass-2:rgba(255,255,255,.08);
+  --line:rgba(255,255,255,.14);
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:24px; --nav-h:72px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 12px)}
+body{margin:0;background:var(--bg);color:var(--silver);font-family:var(--font);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{color:var(--white);margin:0;letter-spacing:-.03em;line-height:1.1}
+p{margin:0}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
 
-    body {
-      font-family: var(--font-sans);
-      color: var(--silver);
-      background: var(--bg-0);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      min-height: 100vh;
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      overflow-x: hidden;
-      position: relative;
-    }
+/* ================= LIQUID BACKGROUND ================= */
+#liquid{position:fixed;inset:0;width:100%;height:100%;z-index:-3;display:block;background:#050505}
+.bg-fallback{position:fixed;inset:0;z-index:-4;background:
+  radial-gradient(50% 40% at 20% 20%,#2a2a2a,transparent 70%),
+  radial-gradient(45% 40% at 80% 70%,#1c1c1c,transparent 70%),#050505}
+.grid-overlay{position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(85% 75% at 50% 40%,#000 40%,transparent 100%);mask-image:radial-gradient(85% 75% at 50% 40%,#000 40%,transparent 100%)}
+.vignette{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 50%,rgba(0,0,0,.6))}
 
-    /* ---------- Atmosphere: glow + grid + chart silhouette ---------- */
-    .bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-    .bg::before { /* radial blue glow */
-      content: ""; position: absolute; inset: -20%;
-      background:
-        radial-gradient(60% 50% at 50% 30%, rgba(30,107,255,.22), transparent 70%),
-        radial-gradient(40% 40% at 85% 85%, rgba(59,130,246,.10), transparent 70%),
-        linear-gradient(180deg, var(--bg-1), var(--bg-0) 70%);
-      animation: breathe 12s ease-in-out infinite alternate;
-    }
-    .bg::after { /* faint grid */
-      content: ""; position: absolute; inset: 0;
-      background-image:
-        linear-gradient(rgba(192,200,212,.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(192,200,212,.045) 1px, transparent 1px);
-      background-size: 56px 56px;
-      -webkit-mask-image: radial-gradient(70% 60% at 50% 40%, #000 30%, transparent 100%);
-              mask-image: radial-gradient(70% 60% at 50% 40%, #000 30%, transparent 100%);
-    }
-    .bg svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 45%; opacity: .5; }
+/* ================= GLASS ================= */
+.glass{position:relative;background:linear-gradient(145deg,var(--glass-2),var(--glass));border:1px solid var(--line);border-radius:var(--r);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:0 24px 60px -28px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.1);
+  transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .3s}
+/* cursor spotlight (--mx/--my set from JS) */
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.14),transparent 60%)}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.7),transparent 65%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.glass.spot:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.22)}
+.glass.spot:hover::before,.glass.spot:hover::after{opacity:1}
 
-    @keyframes breathe { from { opacity: .75; transform: scale(1); } to { opacity: 1; transform: scale(1.06); } }
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 15px;border-radius:999px;border:1px solid var(--line);background:var(--glass);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#e5e5e5;font-size:.76rem;font-weight:600;letter-spacing:.06em}
+.divider{height:1px;border:0;margin:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent)}
 
-    /* ---------- Layout ---------- */
-    .wrap { position: relative; z-index: 1; display: flex; flex-direction: column; flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+/* Buttons */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;min-width:44px;padding:0 26px;border-radius:999px;
+  font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;border:1px solid var(--line);color:#fff;background:var(--glass-2);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:transform .2s,background .25s,border-color .25s}
+.btn.primary{background:#fff;color:#050505;border-color:#fff}
+.btn::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transition:left .7s}
+.btn.primary::after{background:linear-gradient(90deg,transparent,rgba(0,0,0,.18),transparent)}
+.btn:hover::after{left:130%}
+.btn:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.4)}
+.btn:active{transform:scale(.97)}
 
-    /* Top bar */
-    header.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 0; flex-wrap: wrap; }
-    .logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-weight: 600; letter-spacing: .14em; font-size: clamp(.78rem, 2.6vw, .95rem); text-decoration: none; }
-    .logo span.txt {
-      background: linear-gradient(100deg, #8A94A6 0%, #F1F5F9 40%, #C0C8D4 60%, #8A94A6 100%);
-      background-size: 200% 100%;
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-      animation: shimmer 6s linear infinite;
-    }
-    .logo svg { width: 26px; height: 26px; flex: none; }
+/* ================= NAVBAR ================= */
+header.nav{position:sticky;top:0;z-index:50;height:var(--nav-h);display:flex;align-items:center;
+  background:rgba(5,5,5,.55);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;min-height:44px}
+.brand img{width:42px;height:42px;border-radius:12px;object-fit:cover;border:1px solid var(--line);background:#111}
+.brand b{display:block;color:#fff;font-size:1.02rem;line-height:1.1;letter-spacing:-.01em}
+.brand small{display:block;font-size:.7rem;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+.links{display:flex;gap:6px}
+.links a{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;font-size:.92rem;color:var(--muted);transition:color .2s,background .2s}
+.links a:hover{color:#fff}
+.links a.active{color:#fff;background:var(--glass-2);box-shadow:inset 0 0 0 1px var(--line)}
+.burger{display:none;width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--glass-2);cursor:pointer;position:relative;color:#fff}
+.burger span{position:absolute;left:13px;right:13px;height:2px;background:#fff;border-radius:2px;transition:transform .35s,opacity .2s,top .35s}
+.burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:22px}.burger span:nth-child(3){top:28px}
+.burger[aria-expanded="true"] span:nth-child(1){top:22px;transform:rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){top:22px;transform:rotate(-45deg)}
+.drawer{position:fixed;top:var(--nav-h);left:0;right:0;z-index:49;padding:14px clamp(16px,4vw,32px) 22px;
+  background:rgba(8,8,8,.72);-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);border-bottom:1px solid var(--line);
+  transform:translateY(-12px);opacity:0;visibility:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility .4s}
+.drawer.open{transform:none;opacity:1;visibility:visible}
+.drawer a{display:flex;align-items:center;min-height:52px;padding:0 18px;margin-top:8px;border-radius:16px;border:1px solid var(--line);background:var(--glass);color:#fff;font-weight:600}
+.drawer a.active{background:var(--glass-2)}
 
-    .pill { display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px; border: 1px solid var(--border); border-radius: 999px; background: rgba(30,107,255,.08); font-family: var(--font-mono); font-size: .7rem; font-weight: 500; letter-spacing: .14em; color: #DCE6F7; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue-2); box-shadow: 0 0 0 0 rgba(59,130,246,.7), 0 0 10px var(--blue); animation: pulse 2s infinite; }
-    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(59,130,246,.65), 0 0 10px var(--blue); } 70% { box-shadow: 0 0 0 9px rgba(59,130,246,0), 0 0 10px var(--blue); } 100% { box-shadow: 0 0 0 0 rgba(59,130,246,0), 0 0 10px var(--blue); } }
+/* ================= SECTIONS ================= */
+section{padding:clamp(56px,9vw,110px) 0}
+.hero{padding-top:clamp(40px,7vw,90px)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(2.2rem,6vw,4.4rem);font-weight:800;margin:22px 0 20px;
+  background:linear-gradient(180deg,#fff 30%,#9a9a9a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(1rem,2.2vw,1.15rem);max-width:56ch;color:var(--silver)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 
-    /* Hero card */
-    main { flex: 1; display: grid; place-items: center; padding: clamp(12px, 4vw, 40px) 0; }
-    .card {
-      position: relative; width: 100%; max-width: 760px;
-      padding: clamp(24px, 5vw, 52px);
-      border-radius: 22px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
-              backdrop-filter: blur(18px) saturate(140%);
-      box-shadow: 0 30px 80px -30px rgba(0,0,0,.8), 0 0 80px -30px rgba(30,107,255,.35), inset 0 1px 0 rgba(255,255,255,.06);
-      text-align: center;
-    }
-    .card::before { /* silver gradient border */
-      content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
-      background: linear-gradient(135deg, rgba(192,200,212,.45), rgba(192,200,212,0) 35%, rgba(59,130,246,.35) 100%);
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor; mask-composite: exclude;
-    }
+/* Maintenance card */
+/* --- Maintenance card: soft red glass (kad ini sahaja) --- */
+.maint.glass{padding:clamp(24px,4vw,38px);overflow:hidden;animation:float 7s ease-in-out infinite;
+  background:linear-gradient(135deg,rgba(220,38,38,.14),rgba(127,29,29,.08));
+  -webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);
+  border:1px solid rgba(248,113,113,.28);
+  box-shadow:0 12px 40px rgba(220,38,38,.14),inset 0 1px 0 rgba(255,255,255,.15)}
+@keyframes float{50%{transform:translateY(-10px)}}
+/* glass sheen: diagonal light sweeping every 5s (transform + opacity only) */
+.maint.glass::before{opacity:1;inset:0 auto 0 0;width:45%;border-radius:0;will-change:transform;
+  background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.09) 50%,transparent 80%);
+  transform:translateX(-130%) skewX(-18deg);animation:sheen 5s ease-in-out infinite}
+@keyframes sheen{0%{transform:translateX(-130%) skewX(-18deg)}40%,100%{transform:translateX(330%) skewX(-18deg)}}
+.maint > *{position:relative;z-index:1}
+.maint .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+.live{display:inline-flex;align-items:center;gap:12px;font-size:.72rem;font-weight:700;letter-spacing:.16em;color:#fff}
+/* red status dot with sonar ring */
+.pdot{position:relative;flex:none;width:10px;height:10px;border-radius:50%;background:#EF4444;box-shadow:0 0 10px #EF4444}
+.pdot::before,.pdot::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #EF4444;opacity:0;transform:scale(1);animation:sonar 2.4s ease-out infinite}
+.pdot::after{animation-delay:1.2s}
+@keyframes sonar{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(3.6)}}
+.gear{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;border:1px solid rgba(248,113,113,.3);background:rgba(220,38,38,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.gear svg{width:24px;height:24px;stroke:#FECACA;animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.maint h3{font-size:clamp(1.3rem,2.6vw,1.7rem);line-height:1.3;letter-spacing:-.02em;margin-bottom:22px;color:#FFFFFF}
+/* continuous glowing scanner bar */
+.bar{position:relative;height:8px;border-radius:99px;background:rgba(0,0,0,.4);border:1px solid rgba(248,113,113,.14);overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;left:0;width:40%;border-radius:inherit;will-change:transform;
+  background:linear-gradient(90deg,transparent,#EF4444,#FECACA,transparent);box-shadow:0 0 14px rgba(239,68,68,.6);
+  transform:translateX(-100%);animation:scan 2.2s cubic-bezier(.45,.05,.55,.95) infinite}
+@keyframes scan{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+.maint .foot-note{display:flex;align-items:center;gap:14px;margin-top:16px}
+.maint .note{font-size:.88rem;color:rgba(255,228,230,.72)}
+/* diagnostic equalizer */
+.eq{display:flex;align-items:flex-end;gap:3px;height:20px;flex:none}
+.eq b{display:block;width:4px;height:100%;border-radius:2px;background:linear-gradient(#FECACA,#EF4444);transform-origin:bottom;transform:scaleY(.3);will-change:transform;animation:eq 1.1s ease-in-out infinite}
+.eq b:nth-child(2){animation-delay:-.4s;animation-duration:1.3s}
+.eq b:nth-child(3){animation-delay:-.8s;animation-duration:.9s}
+@keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
 
-    .eyebrow { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .22em; color: var(--blue-2); text-transform: uppercase; margin: 0 0 14px; }
+/* Head of section */
+.head{max-width:680px;margin-bottom:clamp(28px,5vw,48px)}
+.head h2{font-size:clamp(1.8rem,4.2vw,3rem);font-weight:800;margin:18px 0 14px}
 
-    h1 {
-      margin: 0 0 16px; font-weight: 800; letter-spacing: -.03em; line-height: 1.08;
-      font-size: clamp(2rem, 7vw, 3.6rem);
-      background: linear-gradient(100deg, #8A94A6 0%, #FFFFFF 35%, #C0C8D4 55%, #FFFFFF 75%, #8A94A6 100%);
-      background-size: 220% 100%;
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-      animation: shimmer 8s linear infinite;
-    }
-    @keyframes shimmer { to { background-position: -200% 0; } }
+/* Bento */
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{padding:clamp(22px,3vw,32px)}
+.ico{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;border:1px solid var(--line);background:rgba(255,255,255,.06);margin-bottom:22px}
+.ico svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:1.2rem;margin-bottom:10px;letter-spacing:-.01em}
+.card p{font-size:.95rem;color:var(--muted)}
+.metrics{margin-top:18px;padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.metric{padding:22px 18px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.04);text-align:center}
+.metric strong{display:block;font-size:clamp(2rem,4.5vw,3rem);color:#fff;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.metric span{display:block;margin-top:6px;font-size:.85rem;color:var(--muted);font-weight:500}
 
-    .sub { margin: 0 auto 32px; max-width: 54ch; color: var(--silver); font-size: clamp(.95rem, 2.4vw, 1.08rem); }
+/* Contact */
+.contact-card{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,48px);padding:clamp(24px,4vw,48px)}
+.contact-card h2{font-size:clamp(1.7rem,3.6vw,2.5rem);margin:18px 0 14px}
+.info{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}
+.info li{display:flex;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.04)}
+.info .ico{margin:0;width:44px;height:44px;border-radius:12px;flex:none}
+.info .ico svg{width:20px;height:20px}
+.info small{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.info b{color:#fff;font-weight:600;font-size:.95rem;word-break:break-word}
+form{display:grid;gap:16px;align-content:start}
+.field label{display:block;font-size:.82rem;font-weight:600;color:#d4d4d8;margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;min-height:48px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#fff;font:inherit;font-size:.95rem;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:border-color .25s,box-shadow .25s,background .25s}
+.field textarea{min-height:130px;resize:vertical}
+.field select option{background:#111;color:#fff}
+.field input::placeholder,.field textarea::placeholder{color:#71717a}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.08);box-shadow:0 0 0 4px rgba(255,255,255,.1),0 0 26px rgba(255,255,255,.12)}
+.field.bad input,.field.bad textarea{border-color:#f87171}
+.err{display:none;margin-top:6px;font-size:.78rem;color:#fca5a5}
+.field.bad .err{display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.toast{position:fixed;left:50%;bottom:28px;z-index:80;max-width:calc(100% - 32px);padding:16px 22px;border-radius:18px;color:#fff;font-weight:600;font-size:.92rem;
+  background:rgba(20,20,20,.8);border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 20px 50px rgba(0,0,0,.7);
+  transform:translate(-50%,30px);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.toast.show{transform:translate(-50%,0);opacity:1}
 
-    /* Progress */
-    .progress { text-align: left; margin-bottom: 34px; }
-    .progress-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; font-family: var(--font-mono); font-size: .75rem; letter-spacing: .1em; color: var(--silver-2); }
-    .progress-head strong { color: #fff; font-size: .95rem; font-weight: 600; }
-    .bar { height: 8px; border-radius: 999px; background: rgba(192,200,212,.12); overflow: hidden; border: 1px solid rgba(192,200,212,.08); }
-    .bar > i { /* width is set from JS via --pct */
-      display: block; height: 100%; width: 0; border-radius: inherit;
-      background: linear-gradient(90deg, var(--blue), var(--blue-2), #7CB0FF, var(--blue-2), var(--blue));
-      background-size: 200% 100%;
-      box-shadow: 0 0 16px rgba(59,130,246,.7);
-      transition: width 1.4s cubic-bezier(.22,.8,.24,1);
-      animation: flow 2.4s linear infinite;
-    }
-    @keyframes flow { to { background-position: -200% 0; } }
+/* Footer */
+footer{padding:48px 0 30px}
+.foot{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.foot p{max-width:42ch;font-size:.9rem;color:var(--muted);margin-top:14px}
+.foot nav{display:flex;gap:8px}
+.foot nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:#fff;font-weight:600;font-size:.88rem}
+.copy{margin-top:32px;padding-top:22px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted);text-align:center}
 
-    .steps { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .steps li { padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: rgba(5,7,10,.45); }
-    .steps b { display: block; color: #E6EBF3; font-weight: 600; font-size: .86rem; }
-    .steps small { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; font-family: var(--font-mono); font-size: .68rem; letter-spacing: .08em; color: var(--silver-2); }
-    .steps small::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--silver-2); }
-    .steps .done small { color: var(--ok); } .steps .done small::before { background: var(--ok); }
-    .steps .doing small { color: #8DB6FF; } .steps .doing small::before { background: var(--blue-2); animation: pulse 2s infinite; }
-    .steps .doing { border-color: rgba(59,130,246,.45); background: rgba(30,107,255,.08); }
+/* Reveal (transform + opacity only) */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
 
-    /* Notify form */
-    .notify { margin: 0 auto; max-width: 520px; }
-    .notify label { display: block; text-align: left; font-size: .8rem; color: var(--silver-2); margin-bottom: 8px; }
-    .row { display: flex; gap: 10px; }
-    .row input {
-      flex: 1; min-width: 0; padding: 14px 16px; border-radius: 12px;
-      background: rgba(5,7,10,.7); color: #fff; border: 1px solid var(--border);
-      font: inherit; font-size: .95rem; transition: border-color .2s, box-shadow .2s;
-    }
-    .row input::placeholder { color: #6B7788; }
-    .row input:focus { outline: none; border-color: var(--blue-2); box-shadow: 0 0 0 3px rgba(59,130,246,.25); }
-    .row input[aria-invalid="true"] { border-color: #F87171; }
-    .btn {
-      cursor: pointer; border: 0; padding: 14px 22px; border-radius: 12px; font: inherit; font-weight: 600; font-size: .92rem; color: #fff; white-space: nowrap;
-      background: linear-gradient(180deg, var(--blue-2), var(--blue));
-      box-shadow: 0 8px 24px -8px rgba(30,107,255,.8), inset 0 1px 0 rgba(255,255,255,.25);
-      transition: transform .15s, filter .2s;
-    }
-    .btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
-    .btn:focus-visible, .support:focus-visible, .logo:focus-visible { outline: 2px solid #9CC2FF; outline-offset: 3px; }
-    .msg { min-height: 1.4em; margin: 10px 0 0; text-align: left; font-size: .85rem; }
-    .msg.err { color: #FCA5A5; } .msg.ok { color: var(--ok); }
-
-    .support { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--border); color: var(--silver); text-decoration: none; font-size: .85rem; font-weight: 500; transition: border-color .2s, color .2s, background .2s; }
-    .support:hover { border-color: var(--blue-2); color: #fff; background: rgba(30,107,255,.1); }
-    .support svg { width: 16px; height: 16px; }
-
-    /* Footer */
-    footer { padding: 22px 0 26px; display: flex; justify-content: space-between; align-items: center; gap: 10px 20px; flex-wrap: wrap; font-size: .8rem; color: var(--silver-2); border-top: 1px solid rgba(192,200,212,.08); }
-    .mono { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .06em; }
-    .live { display: inline-flex; align-items: center; gap: 8px; }
-    .live .dot { width: 6px; height: 6px; background: var(--ok); box-shadow: 0 0 8px var(--ok); animation: none; }
-
-    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-    @media (max-width: 560px) {
-      .row { flex-direction: column; } .btn { width: 100%; }
-      .steps { grid-template-columns: 1fr; }
-      header.top { justify-content: center; }
-      footer { justify-content: center; text-align: center; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-    }
-  </style>
+/* ================= RESPONSIVE ================= */
+@media (max-width:960px){
+  .hero-grid,.contact-card{grid-template-columns:1fr}
+  .bento{grid-template-columns:1fr}
+  .links{display:none}.burger{display:block}
+}
+@media (max-width:560px){
+  .two{grid-template-columns:1fr}
+  .metrics{grid-template-columns:1fr}
+  .cta .btn{width:100%}
+  .foot nav{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
 </head>
 <body>
-  <!-- Atmospheric background (decorative) -->
-  <div class="bg" aria-hidden="true">
-    <svg viewBox="0 0 1200 300" preserveAspectRatio="none">
-      <defs>
-        <linearGradient id="ln" x1="0" x2="1"><stop offset="0" stop-color="#3B82F6" stop-opacity="0"/><stop offset=".5" stop-color="#3B82F6" stop-opacity=".6"/><stop offset="1" stop-color="#C0C8D4" stop-opacity=".2"/></linearGradient>
-      </defs>
-      <g stroke="#94A3B8" stroke-opacity=".28" fill="none" stroke-width="1.2">
-        <path d="M60 220v40M60 235h0M60 225v25"/><rect x="54" y="228" width="12" height="18" fill="#94A3B8" fill-opacity=".15"/>
-        <path d="M150 190v60"/><rect x="144" y="200" width="12" height="30" fill="#3B82F6" fill-opacity=".2"/>
-        <path d="M240 170v70"/><rect x="234" y="185" width="12" height="35" fill="#94A3B8" fill-opacity=".15"/>
-        <path d="M330 150v70"/><rect x="324" y="160" width="12" height="40" fill="#3B82F6" fill-opacity=".2"/>
-        <path d="M420 165v60"/><rect x="414" y="175" width="12" height="35" fill="#94A3B8" fill-opacity=".15"/>
-        <path d="M510 120v80"/><rect x="504" y="135" width="12" height="45" fill="#3B82F6" fill-opacity=".2"/>
-        <path d="M600 110v70"/><rect x="594" y="120" width="12" height="40" fill="#3B82F6" fill-opacity=".2"/>
-        <path d="M690 130v70"/><rect x="684" y="145" width="12" height="35" fill="#94A3B8" fill-opacity=".15"/>
-        <path d="M780 90v80"/><rect x="774" y="100" width="12" height="50" fill="#3B82F6" fill-opacity=".2"/>
-        <path d="M870 80v70"/><rect x="864" y="95" width="12" height="40" fill="#3B82F6" fill-opacity=".2"/>
-        <path d="M960 100v70"/><rect x="954" y="115" width="12" height="35" fill="#94A3B8" fill-opacity=".15"/>
-        <path d="M1050 60v80"/><rect x="1044" y="75" width="12" height="45" fill="#3B82F6" fill-opacity=".2"/>
-        <path d="M1140 45v70"/><rect x="1134" y="55" width="12" height="40" fill="#3B82F6" fill-opacity=".2"/>
-      </g>
-      <path d="M0 250 L90 235 L180 210 L270 195 L360 170 L450 185 L540 140 L630 125 L720 145 L810 105 L900 90 L990 110 L1080 70 L1200 50" fill="none" stroke="url(#ln)" stroke-width="2"/>
-    </svg>
-  </div>
+<div class="bg-fallback" aria-hidden="true"></div>
+<canvas id="liquid" aria-hidden="true"></canvas>
+<div class="grid-overlay" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
 
+<!-- ================= NAVBAR ================= -->
+<header class="nav">
   <div class="wrap">
-    <!-- ================= TOP STATUS BAR ================= -->
-    <header class="top">
-      <a class="logo" href="#" aria-label="pressacademy.my">
-        <svg viewBox="0 0 32 32" aria-hidden="true">
-          <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1F5F9"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs>
-          <rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="rgba(30,107,255,.1)" stroke="url(#lg)" stroke-opacity=".7"/>
-          <path d="M9 23V9h7.2a4.4 4.4 0 0 1 0 8.8H9" fill="none" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M19 23l4-6 2.5 3" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span class="txt">PRESSACADEMY.MY</span>
-      </a>
-      <div class="pill" role="status"><span class="dot" aria-hidden="true"></span>SYSTEM MAINTENANCE</div>
-    </header>
-
-    <!-- ================= HERO ================= -->
-    <main>
-      <section class="card" aria-labelledby="title">
-        <p class="eyebrow">Status // Maintenance</p>
-        <h1 id="title">Sedang Dalam Pembinaan</h1>
-        <p class="sub">Kami sedang menaik taraf platform template akaun trading untuk pengalaman yang lebih pantas, tersusun dan profesional.</p>
-
-        <!-- Progress: change data-progress (0-100) to update the bar & label.
-             Milestone states: done | doing | soon -->
-        <div class="progress" data-progress="75">
-          <div class="progress-head">
-            <span>STATUS PEMBINAAN</span>
-            <strong id="pct">~75% Siap</strong>
-          </div>
-          <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75" aria-label="Progres pembinaan"><i id="fill"></i></div>
-          <ul class="steps">
-            <li class="done"><b>UI &amp; Sistem</b><small>Selesai</small></li>
-            <li class="doing"><b>Template Trading</b><small>Dalam Proses</small></li>
-            <li><b>Pelancaran</b><small>Akan Datang</small></li>
-          </ul>
-        </div>
-
-        <!-- ================= NOTIFY CTA (client-side only) ================= -->
-        <form class="notify" id="notify" novalidate>
-          <label for="email">Dapatkan notifikasi apabila kami dilancarkan</label>
-          <div class="row">
-            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="nama@email.com" aria-describedby="msg" required />
-            <button class="btn" type="submit">Maklumkan Saya</button>
-          </div>
-          <p class="msg" id="msg" role="status" aria-live="polite"></p>
-        </form>
-
-        <!-- Support link: replace href="#" with your Telegram / WhatsApp link -->
-        <a class="support" href="#" id="support" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2.5L11 20l3-4.5 5 3.5L21 4z"/></svg>
-          Hubungi Support di Telegram / WhatsApp
-        </a>
-      </section>
-    </main>
-
-    <!-- ================= FOOTER ================= -->
-    <footer>
-      <span>© 2026 pressacademy.my. Hak cipta terpelihara.</span>
-      <span class="mono live"><span class="dot" aria-hidden="true"></span><span id="clock">STATUS: MAINTENANCE · --:--:-- MYT</span></span>
-    </footer>
+    <a class="brand" href="#home" aria-label="PressAcademy - Ustaz Press">
+      <img class="logo-img" alt="Logo PressAcademy" width="42" height="42" />
+      <span><b>PressAcademy</b><small>Ustaz Press</small></span>
+    </a>
+    <nav class="links" aria-label="Navigasi utama">
+      <a href="#home" class="active" data-nav="home">Home</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
   </div>
+</header>
+<div class="drawer" id="drawer">
+  <a href="#home" class="active" data-nav="home">Home</a>
+  <a href="#contact" data-nav="contact">Contact</a>
+</div>
 
-  <script>
-    (function () {
-      /* ---- Progress bar: reads data-progress on .progress ---- */
-      var box = document.querySelector('.progress');
-      var pct = Math.max(0, Math.min(100, +box.dataset.progress || 0));
-      document.getElementById('pct').textContent = '~' + pct + '% Siap';
-      box.querySelector('[role=progressbar]').setAttribute('aria-valuenow', pct);
-      requestAnimationFrame(function () { setTimeout(function () { document.getElementById('fill').style.width = pct + '%'; }, 150); });
+<main>
+<!-- ================= HOME / HERO ================= -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill rv">PressAcademy • Ustaz Press</span>
+      <h1 class="rv" style="--d:.1s">Kuasai Seni Trading &amp; Bina Aliran Pendapatan Secara Sistematik</h1>
+      <p class="lead rv" style="--d:.2s">PressAcademy membimbing trader memahami struktur pasaran, membina disiplin emosi dan melaksanakan strategi penjanaan duit yang realistik, terukur dan berpaksikan pengurusan risiko.</p>
+      <div class="cta rv" style="--d:.3s">
+        <a class="btn primary" href="#contact">Hubungi Kami</a>
+        <a class="btn" href="#fokus">Terokai Fokus</a>
+      </div>
+    </div>
 
-      /* ---- Live clock (Malaysia time) ---- */
-      var clock = document.getElementById('clock');
-      var fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kuala_Lumpur', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
-      function tick() { clock.textContent = 'STATUS: MAINTENANCE · ' + fmt.format(new Date()).replace(',', '') + ' MYT'; }
-      tick(); setInterval(tick, 1000);
+    <!-- Maintenance status card -->
+    <aside class="glass maint rv" style="--d:.25s" role="status" aria-live="polite">
+      <div class="top">
+        <span class="live"><span class="pdot" aria-hidden="true"></span>STATUS: MAINTENANCE</span>
+        <span class="gear" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        </span>
+      </div>
+      <h3>This website under maintenance, harap bertenang.</h3>
+      <div class="bar" role="progressbar" aria-label="Penyelenggaraan sedang berjalan"><i></i></div>
+      <div class="foot-note">
+        <span class="eq" aria-hidden="true"><b></b><b></b><b></b></span>
+        <p class="note">Penambahbaikan sistem &amp; modul PressAcademy sedang dijalankan.</p>
+      </div>
+    </aside>
+  </div>
+</section>
 
-      /* ---- Notify form: client-side validation only (no backend).
-             To store emails, POST them to your endpoint inside onSuccess(). ---- */
-      var form = document.getElementById('notify'), input = document.getElementById('email'), msg = document.getElementById('msg');
-      var re = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-      function onSuccess(email) { /* TODO: send `email` to your backend / form service here */ }
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var v = input.value.trim();
-        if (!re.test(v)) {
-          input.setAttribute('aria-invalid', 'true');
-          msg.className = 'msg err';
-          msg.textContent = v ? 'Format email tidak sah. Sila semak semula.' : 'Sila masukkan alamat email anda.';
-          input.focus(); return;
-        }
-        input.removeAttribute('aria-invalid');
-        onSuccess(v);
-        msg.className = 'msg ok';
-        msg.textContent = '✓ Terima kasih! Kami akan maklumkan anda di ' + v + ' sebaik sahaja pressacademy.my dilancarkan.';
-        form.querySelector('button').textContent = 'Berjaya';
-        input.value = ''; input.blur();
-      });
-      input.addEventListener('input', function () { input.removeAttribute('aria-invalid'); if (msg.classList.contains('err')) { msg.textContent = ''; } });
-    })();
-  </script>
+<hr class="divider" />
+
+<!-- ================= BENTO / FOKUS ================= -->
+<section id="fokus">
+  <div class="wrap">
+    <div class="head">
+      <span class="pill rv">Fokus Utama</span>
+      <h2 class="rv" style="--d:.1s">Teras PressAcademy</h2>
+      <p class="rv" style="--d:.2s">Tiga tonggak yang membentuk pendekatan pembelajaran kami: jelas, berdisiplin dan berperingkat.</p>
+    </div>
+    <div class="bento">
+      <article class="glass spot card rv">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+        <h3>Strategi Trading Terstruktur</h3>
+        <p>Pendekatan analisis pasaran yang jelas, objektif, dan mudah diikuti.</p>
+      </article>
+      <article class="glass spot card rv" style="--d:.12s">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Penjanaan Pendapatan Konsisten</h3>
+        <p>Fokus kepada pertumbuhan modal yang mampan serta pengurusan risiko yang ketat.</p>
+      </article>
+      <article class="glass spot card rv" style="--d:.24s">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.4.3 4 2.2 4 4.8"/></svg></div>
+        <h3>Bimbingan Ustaz Press</h3>
+        <p>Ekosistem pembelajaran komuniti yang tersusun dari asas hingga ke tahap lanjutan.</p>
+      </article>
+    </div>
+
+    <!-- Nested glass metrics: edit data-to / data-suffix / label -->
+    <div class="glass metrics rv">
+      <div class="metric"><strong data-to="100" data-suffix="%">0</strong><span>Fokus Pasaran</span></div>
+      <div class="metric"><strong data-to="1" data-prefix="1:" data-suffix="">0</strong><span>Disiplin Risiko</span></div>
+      <div class="metric"><strong data-to="3" data-suffix=" Tahap">0</strong><span>Modul Berperingkat</span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="wrap">
+    <div class="glass contact-card rv">
+      <div>
+        <span class="pill">Hubungi Kami</span>
+        <h2>Mari berbual tentang perjalanan trading anda</h2>
+        <p>Ada soalan tentang PressAcademy? Hantarkan mesej dan pasukan kami akan membalas secepat mungkin.</p>
+        <!-- Maklumat hubungan: tukar placeholder di sini -->
+        <ul class="info">
+          <li><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg></span><div><small>E-mel</small><b>hello@pressacademy.my</b></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2.5L11 20l3-4.5 5 3.5z"/></svg></span><div><small>Telegram / WhatsApp</small><b>@pressacademy &nbsp;·&nbsp; +60 1X-XXX XXXX</b></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><small>Waktu Operasi</small><b>Isnin - Jumaat, 9.00 pagi - 6.00 petang</b></div></li>
+        </ul>
+      </div>
+      <form id="cform" novalidate>
+        <div class="two">
+          <div class="field"><label for="nama">Nama</label><input id="nama" name="nama" autocomplete="name" placeholder="Nama penuh" /><span class="err">Sila masukkan nama anda.</span></div>
+          <div class="field"><label for="emel">E-mel</label><input id="emel" name="emel" type="email" autocomplete="email" placeholder="nama@emel.com" /><span class="err">Sila masukkan e-mel yang sah.</span></div>
+        </div>
+        <div class="field"><label for="minat">Subjek / Minat Trading</label>
+          <select id="minat" name="minat"><option>Strategi Trading</option><option>Pengurusan Risiko</option><option>Penjanaan Pendapatan</option><option>Bimbingan &amp; Komuniti</option><option>Lain-lain</option></select></div>
+        <div class="field"><label for="mesej">Mesej</label><textarea id="mesej" name="mesej" placeholder="Tulis mesej anda di sini..."></textarea><span class="err">Mesej mesti sekurang-kurangnya 10 aksara.</span></div>
+        <button class="btn primary" type="submit">Hantar Mesej</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<hr class="divider" />
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#home"><img class="logo-img" alt="Logo PressAcademy" width="42" height="42" /><span><b>PressAcademy</b><small>Ustaz Press</small></span></a>
+        <p>Pendidikan trading, strategi pasaran dan pengurusan risiko secara sistematik dan berdisiplin.</p>
+      </div>
+      <nav aria-label="Pautan pantas"><a href="#home">Home</a><a href="#contact">Contact</a></nav>
+    </div>
+    <p class="copy">© PressAcademy (Ustaz Press). Hak Cipta Terpelihara.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- Logo (satu pemboleh ubah sahaja) ---------- */
+var LOGO_SRC = "LOGO%20PRESSACADEMY.jpeg"; // tukar jika nama fail berubah
+document.querySelectorAll(".logo-img").forEach(function(i){
+  i.src = LOGO_SRC;
+  i.onerror = function(){ this.onerror=null; this.src="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 42"><rect width="42" height="42" rx="12" fill="#111"/><text x="21" y="28" font-size="20" font-weight="800" text-anchor="middle" fill="#fff" font-family="sans-serif">P</text></svg>'); };
+});
+document.getElementById("favicon").href = LOGO_SRC;
+
+/* ---------- Mobile drawer ---------- */
+var burger = document.getElementById("burger"), drawer = document.getElementById("drawer");
+function setDrawer(o){ drawer.classList.toggle("open",o); burger.setAttribute("aria-expanded",o); burger.setAttribute("aria-label",o?"Tutup menu":"Buka menu"); }
+burger.addEventListener("click",function(){ setDrawer(!drawer.classList.contains("open")); });
+drawer.querySelectorAll("a").forEach(function(a){ a.addEventListener("click",function(){ setDrawer(false); }); });
+document.addEventListener("keydown",function(e){ if(e.key==="Escape") setDrawer(false); });
+window.addEventListener("resize",function(){ if(innerWidth>960) setDrawer(false); });
+
+/* ---------- Active nav indicator ---------- */
+var navLinks = document.querySelectorAll("[data-nav]");
+var secs = {home:document.getElementById("home"), contact:document.getElementById("contact")};
+function setActive(){
+  var y = scrollY + innerHeight*0.35, cur = "home";
+  if(y >= secs.contact.offsetTop) cur = "contact";
+  if(innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = "contact";
+  navLinks.forEach(function(a){ a.classList.toggle("active", a.dataset.nav===cur); });
+}
+addEventListener("scroll",setActive,{passive:true}); setActive();
+
+/* ---------- Scroll reveal + count-up ---------- */
+var io = new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+},{threshold:.12, rootMargin:"0px 0px -40px 0px"});
+document.querySelectorAll(".rv").forEach(function(el){ io.observe(el); });
+
+function count(el){
+  var to = +el.dataset.to, pre = el.dataset.prefix||"", suf = el.dataset.suffix||"";
+  if(reduce){ el.textContent = pre+to+suf; return; }
+  var t0 = performance.now(), dur = 1600;
+  (function step(t){ var p = Math.min((t-t0)/dur,1), v = Math.round(to*(1-Math.pow(1-p,3)));
+    el.textContent = pre+v+suf; if(p<1) requestAnimationFrame(step); })(t0);
+}
+var io2 = new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){ count(e.target); io2.unobserve(e.target); } });
+},{threshold:.6});
+document.querySelectorAll("[data-to]").forEach(function(el){ io2.observe(el); });
+
+/* ---------- Cursor spotlight ---------- */
+document.querySelectorAll(".spot").forEach(function(c){
+  c.addEventListener("pointermove",function(e){
+    var r = c.getBoundingClientRect();
+    c.style.setProperty("--mx",(e.clientX-r.left)+"px"); c.style.setProperty("--my",(e.clientY-r.top)+"px");
+  });
+});
+
+/* ---------- Contact form ---------- */
+var form = document.getElementById("cform"), toast = document.getElementById("toast"), tt;
+function show(msg){ toast.textContent = msg; toast.classList.add("show"); clearTimeout(tt); tt = setTimeout(function(){ toast.classList.remove("show"); },4500); }
+function check(id,ok){ var f = document.getElementById(id).closest(".field"); f.classList.toggle("bad",!ok); document.getElementById(id).setAttribute("aria-invalid",!ok); return ok; }
+form.addEventListener("submit",function(e){
+  e.preventDefault();
+  var a = check("nama", form.nama.value.trim().length>1);
+  var b = check("emel", /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.emel.value.trim()));
+  var c = check("mesej", form.mesej.value.trim().length>=10);
+  if(!(a&&b&&c)){ show("Sila semak semula medan yang bertanda."); form.querySelector(".bad input,.bad textarea").focus(); return; }
+  /* TODO: hantar data ke backend / perkhidmatan borang di sini */
+  show("✓ Terima kasih, " + form.nama.value.trim() + "! Mesej anda telah diterima.");
+  form.reset();
+});
+form.addEventListener("input",function(e){ var f = e.target.closest(".field"); if(f) f.classList.remove("bad"); });
+
+/* ---------- Liquid WebGL background ---------- */
+var cv = document.getElementById("liquid"), gl = cv.getContext("webgl",{antialias:false,alpha:false,powerPreference:"low-power"});
+if(!gl){ cv.style.display="none"; return; }
+var vs = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+var fs = "precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;"+
+"float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}"+
+"float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);"+
+"return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}"+
+"float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}"+
+"void main(){vec2 uv=gl_FragCoord.xy/r.xy;vec2 p=(gl_FragCoord.xy-.5*r.xy)/min(r.x,r.y);"+
+"p+= (m-.5)*.08;"+
+"float tt=t*.045;"+
+"vec2 q=vec2(fbm(p*1.6+vec2(0.,tt)),fbm(p*1.6+vec2(5.2,1.3)-tt));"+
+"vec2 w=vec2(fbm(p*1.8+3.*q+vec2(1.7,9.2)+tt*1.3),fbm(p*1.8+3.*q+vec2(8.3,2.8)-tt));"+
+"float f=fbm(p*1.5+3.2*w);"+
+"float l=smoothstep(.25,.85,f);"+
+"float ridge=pow(1.-abs(2.*f-1.),6.);"+          /* kilauan perak di sempadan alunan */
+"vec3 c=mix(vec3(.012),vec3(.16,.16,.17),l);"+   /* obsidian -> asap perak */
+"c+=vec3(.55)*ridge*.35*smoothstep(.2,.8,length(w));"+
+"c+=vec3(.9)*pow(max(0.,f-.62),2.)*.9;"+          /* kilauan putih lembut */
+"c*=1.-.55*length(uv-.5);"+
+"gl_FragColor=vec4(c,1.);}";
+function sh(type,src){ var s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s); return gl.getShaderParameter(s,gl.COMPILE_STATUS)?s:null; }
+var v = sh(gl.VERTEX_SHADER,vs), f = sh(gl.FRAGMENT_SHADER,fs);
+if(!v||!f){ cv.style.display="none"; return; }
+var pg = gl.createProgram(); gl.attachShader(pg,v); gl.attachShader(pg,f); gl.linkProgram(pg);
+if(!gl.getProgramParameter(pg,gl.LINK_STATUS)){ cv.style.display="none"; return; }
+gl.useProgram(pg);
+var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+var loc = gl.getAttribLocation(pg,"p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+var uR = gl.getUniformLocation(pg,"r"), uT = gl.getUniformLocation(pg,"t"), uM = gl.getUniformLocation(pg,"m");
+var mx=.5,my=.5,sx=.5,sy=.5;
+addEventListener("pointermove",function(e){ mx=e.clientX/innerWidth; my=1-e.clientY/innerHeight; },{passive:true});
+/* Render pada resolusi rendah (0.6x) - kabur secara semula jadi, ringan pada GPU */
+function size(){ var s=Math.min(devicePixelRatio||1,1)*0.6; cv.width=Math.max(2,innerWidth*s|0); cv.height=Math.max(2,innerHeight*s|0); gl.viewport(0,0,cv.width,cv.height); gl.uniform2f(uR,cv.width,cv.height); }
+size(); addEventListener("resize",size);
+var raf, start = performance.now(), running = true;
+function draw(now){
+  sx+=(mx-sx)*.03; sy+=(my-sy)*.03;
+  gl.uniform1f(uT,reduce?40:(now-start)/1000); gl.uniform2f(uM,sx,sy);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+  if(running && !reduce) raf = requestAnimationFrame(draw);
+}
+raf = requestAnimationFrame(draw);
+document.addEventListener("visibilitychange",function(){
+  running = !document.hidden; if(running && !reduce){ cancelAnimationFrame(raf); raf=requestAnimationFrame(draw); }
+});
+})();
+</script>
 </body>
 </html>
