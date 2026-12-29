@@ -13,7 +13,7 @@
             rel="icon"
             id="favicon"
             type="image/webp"
-            href="./quotation/IEOriginal.webp"
+            href="/quotation/IEOriginal.webp"
         />
 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1950,6 +1950,184 @@
                     text-decoration: none !important;
                 }
             }
+
+            /* ==================== MOBILE: FONT LEBIH KEMAS (desktop & print tidak terjejas) ==================== */
+            @media screen and (max-width: 768px) {
+                h2 {
+                    font-size: 1rem;
+                    margin: 30px 0 11px;
+                    line-height: 1.4;
+                }
+
+                /* 4 Modul Teras */
+                #mods details {
+                    padding: 12px;
+                }
+                #mods summary {
+                    font-size: 12.5px;
+                    line-height: 1.45;
+                }
+                #mods p,
+                #mods li {
+                    font-size: 12px;
+                    line-height: 1.55;
+                }
+                #mods p.mu {
+                    font-size: 11px;
+                }
+                #mods ul {
+                    padding-left: 16px;
+                }
+
+                /* Next-Gen AI Expansion */
+                .ai-addon-box {
+                    padding: 13px 11px;
+                }
+                .ai-header-row h3 {
+                    font-size: 13px;
+                    line-height: 1.4;
+                }
+                .ai-tag {
+                    font-size: 9px;
+                }
+                .ai-addon-box > .mu {
+                    font-size: 11.5px;
+                    line-height: 1.5;
+                }
+                .ai-addon-box .opt {
+                    gap: 8px;
+                    padding: 9px 2px;
+                }
+                .ai-addon-box .opt strong {
+                    display: inline-block;
+                    font-size: 12px;
+                    line-height: 1.4;
+                    margin-bottom: 2px;
+                }
+                .ai-addon-box .opt .mu,
+                .ai-addon-box .qty-row .mu {
+                    font-size: 11px;
+                    line-height: 1.5;
+                }
+                .ai-addon-box .opt b {
+                    font-size: 11.5px;
+                }
+                .ai-addon-box .qty-row {
+                    padding-inline: 2px;
+                }
+                .ai-addon-box .qty-row strong {
+                    font-size: 12px !important;
+                }
+                .addon-footnote {
+                    font-size: 10.5px;
+                }
+
+                /* Termasuk / Tidak Termasuk */
+                .sla-in,
+                .sla-out {
+                    padding: 13px 12px;
+                }
+                .sla-in h3,
+                .sla-out h3 {
+                    font-size: 12.5px;
+                    line-height: 1.45;
+                }
+                .sla-in ul,
+                .sla-out ul {
+                    padding-left: 15px;
+                }
+                .sla-in li,
+                .sla-out li {
+                    font-size: 12px;
+                    line-height: 1.55;
+                }
+
+                /* Pelaksanaan 3 Fasa */
+                .phase-flow {
+                    gap: 10px;
+                }
+                .phase-card {
+                    padding: 13px 12px 15px;
+                }
+                .phase-badge {
+                    font-size: 9.5px;
+                    padding: 3px 8px;
+                    margin-bottom: 8px;
+                }
+                .phase-arrow {
+                    top: 13px;
+                    right: 12px;
+                    font-size: 12px;
+                }
+                .phase-card h3 {
+                    font-size: 13px;
+                    line-height: 1.4;
+                    margin: 0 0 5px;
+                }
+                .phase-card p {
+                    font-size: 12px;
+                    line-height: 1.55;
+                    margin: 0;
+                }
+
+                /* Jadual Bayaran & IP */
+                .term-payment-box,
+                .term-ip-box {
+                    padding: 13px 12px;
+                    border-left-width: 4px;
+                }
+                .term-payment-box h3,
+                .term-ip-box h3 {
+                    font-size: 13px;
+                    line-height: 1.4;
+                }
+                .pay-step {
+                    font-size: 12px;
+                    line-height: 1.5;
+                    gap: 9px;
+                    padding: 8px 9px;
+                }
+                .pay-pct {
+                    min-width: 38px;
+                    font-size: 11px;
+                }
+                .pay-note {
+                    font-size: 11.5px;
+                    line-height: 1.5;
+                }
+                .term-ip-box ul {
+                    padding-left: 15px;
+                }
+                .term-ip-box li {
+                    font-size: 12px;
+                    line-height: 1.55;
+                }
+
+                /* Pengesahan & Kelulusan */
+                .approval-checks {
+                    font-size: 12px;
+                    gap: 8px;
+                    padding: 11px 12px;
+                    line-height: 1.7;
+                }
+                .sign {
+                    gap: 10px;
+                }
+                .sign .box {
+                    padding: 13px 12px;
+                }
+                .sign h3 {
+                    font-size: 12.5px;
+                    margin-bottom: 4px;
+                }
+                .sign p {
+                    font-size: 12.5px;
+                }
+                .sign .line {
+                    font-size: 11.5px;
+                    height: 34px;
+                }
+            }
         </style>
     </head>
     <body>
@@ -2774,7 +2952,7 @@
                 "use strict";
 
                 const QUOTATION_CONFIG = {
-                    logoPaths: ["./quotation/IEOriginal.webp"],
+                    logoPaths: ["/quotation/IEOriginal.webp"],
                     whatsappPhone: "60172135172",
                     refCode: "IE-PA-2026-001",
                     extraIbPagePrice: 450,

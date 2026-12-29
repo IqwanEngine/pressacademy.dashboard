@@ -1,0 +1,3486 @@
+<!doctype html>
+<html lang="ms">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Quotation | PressAcademy × IqwanEngine</title>
+        <meta
+            name="description"
+            content="Cadangan Rasmi & Sebut Harga Ekosistem Digital PressAcademy (Website Custom, Database, Keselamatan, Dashboard Multi-IB, Workspace 20 E-mel, Form Kelas, Indikator TradingView & Modul AI) oleh IqwanEngine."
+        />
+        <meta name="theme-color" content="#0b0a0d" />
+        <link
+            rel="icon"
+            id="favicon"
+            type="image/webp"
+            href="./quotation/IEOriginal.webp"
+        />
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+
+        <style>
+            :root {
+                --bg: #0b0a0d;
+                --sf: #131110;
+                --sf2: #191614;
+                --ln: rgba(212, 175, 55, 0.24);
+                --ln2: rgba(212, 175, 55, 0.55);
+                --gold: #d4af37;
+                --ch: #f4df9b;
+                --tx: #d9d6ce;
+                --mu: #a39e92;
+                --hd: "Cinzel", Georgia, serif;
+                --mono:
+                    "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+                --c-starter: #facc15;
+                --c-growth: #38bdf8;
+                --c-pro: #22c55e;
+                --c-tick: #22c55e;
+                --c-dash: #f87171;
+                --c-ai: #c084fc;
+            }
+
+            *,
+            *::before,
+            *::after {
+                box-sizing: border-box;
+            }
+
+            html {
+                color-scheme: dark;
+                background: var(--bg);
+                scroll-behavior: smooth;
+                scroll-padding-top: 84px;
+            }
+
+            body {
+                margin: 0;
+                background:
+                    radial-gradient(
+                        60% 40% at 15% 0%,
+                        rgba(212, 175, 55, 0.08),
+                        transparent 65%
+                    ),
+                    radial-gradient(
+                        50% 35% at 85% 15%,
+                        rgba(212, 175, 55, 0.05),
+                        transparent 65%
+                    ),
+                    var(--bg);
+                color: var(--tx);
+                font:
+                    15px/1.62 "Plus Jakarta Sans",
+                    system-ui,
+                    -apple-system,
+                    sans-serif;
+                font-variant-numeric: tabular-nums;
+                overflow-x: hidden;
+            }
+
+            a {
+                color: var(--ch);
+            }
+
+            :focus-visible {
+                outline: 2px solid var(--ch);
+                outline-offset: 2px;
+            }
+
+            /* ==================== HEADER ==================== */
+            header {
+                position: sticky;
+                top: 0;
+                z-index: 50;
+                background: rgba(11, 10, 13, 0.88);
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+                border-bottom: 1px solid var(--ln);
+            }
+
+            .bar {
+                display: flex;
+                gap: 14px;
+                align-items: center;
+                max-width: 1020px;
+                margin: auto;
+                padding: 10px 18px;
+            }
+
+            .brand-wrap {
+                display: inline-flex;
+                align-items: center;
+                gap: 12px;
+                text-decoration: none;
+                flex-shrink: 0;
+            }
+
+            .bar img.ie-logo-img {
+                width: 50px;
+                height: 50px;
+                border-radius: 0;
+                object-fit: contain;
+                background: transparent;
+                padding: 0;
+                border: none;
+                box-shadow: none;
+                display: block;
+                transition: transform 0.35s ease;
+            }
+
+            .brand-wrap:hover img.ie-logo-img {
+                transform: scale(1.06) rotate(4deg);
+            }
+
+            .brand-name {
+                font-family: var(--hd);
+                font-size: 1.12rem;
+                font-weight: 800;
+                letter-spacing: 0.12em;
+                background: linear-gradient(
+                    110deg,
+                    #a67c24 0%,
+                    #d4af37 22%,
+                    #fff6d1 46%,
+                    #d4af37 70%,
+                    #f4df9b 88%,
+                    #a67c24 100%
+                );
+                background-size: 240% auto;
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+                filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.22));
+                animation: brandShimmer 4.5s linear infinite;
+            }
+
+            @keyframes brandShimmer {
+                0% {
+                    background-position: 0% center;
+                }
+                100% {
+                    background-position: 240% center;
+                }
+            }
+
+            nav {
+                display: flex;
+                gap: 14px;
+                margin-left: auto;
+                font-size: 13px;
+            }
+
+            nav a {
+                color: var(--mu);
+                text-decoration: none;
+                font-weight: 600;
+                transition: color 0.2s ease;
+            }
+
+            nav a:hover {
+                color: var(--ch);
+            }
+
+            .header-actions {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                margin-left: 8px;
+                flex-shrink: 0;
+            }
+
+            button,
+            select,
+            input {
+                font: inherit;
+                color: var(--tx);
+            }
+
+            button {
+                cursor: pointer;
+                background: transparent;
+                border: 1px solid var(--ln2);
+                border-radius: 8px;
+                padding: 7px 14px;
+                font-size: 13px;
+                font-weight: 600;
+                color: var(--ch);
+                transition: all 0.22s ease;
+            }
+
+            button:hover {
+                border-color: var(--ch);
+                background: rgba(212, 175, 55, 0.12);
+            }
+
+            button.solid,
+            button[type="submit"],
+            button[aria-pressed="true"] {
+                background: linear-gradient(
+                    135deg,
+                    #b88b2c,
+                    #d4af37 52%,
+                    #f4df9b
+                );
+                color: #110e06;
+                border-color: var(--ch);
+                font-weight: 700;
+            }
+
+            button.solid:hover,
+            button[type="submit"]:hover {
+                filter: brightness(1.06);
+                box-shadow: 0 6px 20px rgba(212, 175, 55, 0.28);
+            }
+
+            /* ==================== PRINT-ONLY LETTERHEAD ==================== */
+            .print-letterhead {
+                display: none;
+            }
+
+            /* ==================== MAIN CONTAINER ==================== */
+            main {
+                max-width: 1020px;
+                margin: auto;
+                padding: 30px 18px 42px;
+            }
+
+            h1,
+            h2,
+            h3 {
+                font-family: var(--hd);
+                color: #f5f1e6;
+                line-height: 1.3;
+                margin: 0;
+            }
+
+            h1 {
+                font-size: clamp(1.45rem, 3.8vw, 2.1rem);
+                margin-top: 4px;
+            }
+
+            h2 {
+                font-size: 1.16rem;
+                border-bottom: 1px solid var(--ln2);
+                padding-bottom: 7px;
+                margin: 40px 0 14px;
+                break-after: avoid;
+                page-break-after: avoid;
+            }
+
+            h3 {
+                font-size: 0.96rem;
+                margin-bottom: 8px;
+            }
+
+            p {
+                margin: 8px 0;
+            }
+
+            ul {
+                margin: 0;
+                padding-left: 18px;
+            }
+
+            li {
+                margin-bottom: 6px;
+            }
+
+            .mu {
+                color: var(--mu);
+                font-size: 13px;
+            }
+
+            /* ==================== META DEFINITION LIST ==================== */
+            dl {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+                gap: 1px;
+                background: var(--ln);
+                border: 1px solid var(--ln);
+                border-radius: 10px;
+                overflow: hidden;
+                margin: 18px 0;
+            }
+
+            dl div {
+                background: var(--sf);
+                padding: 10px 13px;
+            }
+
+            dt {
+                font-size: 11.5px;
+                text-transform: uppercase;
+                letter-spacing: 0.06em;
+                color: var(--mu);
+                margin-bottom: 2px;
+            }
+
+            dd {
+                margin: 0;
+                font-weight: 700;
+                color: var(--ch);
+                font-size: 14px;
+            }
+
+            /* ==================== CENTERED PAYMENT MODE SWITCH ==================== */
+            .mode-switch-wrap {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                margin: 22px 0 18px;
+                gap: 10px;
+            }
+
+            .mode-toggle {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 6px;
+                padding: 5px;
+                border-radius: 999px;
+                background: linear-gradient(145deg, #16130f, #0d0c0f);
+                border: 1px solid var(--ln2);
+                box-shadow:
+                    0 10px 28px rgba(0, 0, 0, 0.45),
+                    inset 0 1px 0 rgba(244, 223, 155, 0.16);
+                max-width: 100%;
+            }
+
+            .mode-toggle button {
+                border: 0;
+                border-radius: 999px;
+                padding: 10px 22px;
+                font-size: 13.5px;
+                font-weight: 700;
+                color: var(--mu);
+                background: transparent;
+                white-space: nowrap;
+            }
+
+            .mode-toggle button:hover {
+                color: var(--ch);
+                background: rgba(212, 175, 55, 0.1);
+            }
+
+            .mode-toggle button[aria-pressed="true"] {
+                background: linear-gradient(
+                    135deg,
+                    #b88b2c,
+                    #d4af37 50%,
+                    #f4df9b
+                );
+                color: #110e06;
+                box-shadow: 0 4px 16px rgba(212, 175, 55, 0.35);
+            }
+
+            #mode-caption {
+                max-width: 720px;
+                margin: 0 auto;
+                text-align: center;
+            }
+
+            /* ==================== COMPARISON TABLE ==================== */
+            .scroll {
+                overflow-x: auto;
+                border-radius: 10px;
+                border: 1px solid var(--ln);
+                background: var(--sf);
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                background: var(--sf);
+            }
+
+            th,
+            td {
+                border: 1px solid var(--ln);
+                padding: 10px 12px;
+                text-align: center;
+                vertical-align: middle;
+            }
+
+            th:first-child,
+            td:first-child {
+                text-align: left;
+            }
+
+            thead th {
+                font-family: var(--hd);
+                color: var(--ch);
+                font-size: 14px;
+                background: #171411;
+                padding: 13px 10px;
+                border-bottom: 2px solid var(--ln2);
+            }
+
+            .th-starter {
+                color: #fde047 !important;
+            }
+            .th-growth {
+                color: #7dd3fc !important;
+            }
+            .th-pro {
+                color: #4ade80 !important;
+            }
+
+            /* Heartbeat pulsing green "Disyorkan" badge */
+            .rec-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                margin-top: 6px;
+                padding: 3px 10px;
+                border-radius: 999px;
+                font-family: "Plus Jakarta Sans", sans-serif;
+                font-size: 10.5px;
+                font-weight: 800;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: #042f16;
+                background: #22c55e;
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.75);
+                animation: heartbeatGreen 1.35s ease-in-out infinite;
+            }
+
+            .rec-badge::before {
+                content: "";
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: #ecfdf5;
+            }
+
+            @keyframes heartbeatGreen {
+                0% {
+                    transform: scale(1);
+                    background-color: #22c55e;
+                    box-shadow:
+                        0 0 0 0 rgba(34, 197, 94, 0.75),
+                        0 0 10px rgba(34, 197, 94, 0.45);
+                }
+                14% {
+                    transform: scale(1.09);
+                    background-color: #4ade80;
+                    box-shadow:
+                        0 0 0 7px rgba(34, 197, 94, 0),
+                        0 0 18px rgba(74, 222, 128, 0.85);
+                }
+                28% {
+                    transform: scale(1);
+                    background-color: #16a34a;
+                    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6);
+                }
+                42% {
+                    transform: scale(1.07);
+                    background-color: #4ade80;
+                    box-shadow:
+                        0 0 0 6px rgba(34, 197, 94, 0),
+                        0 0 16px rgba(74, 222, 128, 0.75);
+                }
+                70%,
+                100% {
+                    transform: scale(1);
+                    background-color: #22c55e;
+                    box-shadow:
+                        0 0 0 0 rgba(34, 197, 94, 0),
+                        0 0 8px rgba(34, 197, 94, 0.35);
+                }
+            }
+
+            .price td {
+                font-family: var(--mono);
+                font-weight: 800;
+                font-size: 1.08rem;
+                background: #141210;
+            }
+
+            .price th {
+                background: #141210;
+                font-weight: 700;
+                color: #f5f1e6;
+            }
+
+            .price td.col-starter {
+                color: var(--c-starter);
+            }
+
+            .price td.col-growth {
+                color: var(--c-growth);
+            }
+
+            .price td.col-pro {
+                color: var(--c-pro);
+            }
+
+            tr.on td,
+            tr.on th {
+                background: #251e0f !important;
+            }
+
+            .sub td,
+            .sub th {
+                font-size: 12.5px;
+                color: var(--mu);
+                text-align: left;
+                background: #111012;
+                vertical-align: top;
+            }
+
+            /* Category group divider rows inside feature table */
+            tbody.features-body tr.cat-row th {
+                background: linear-gradient(
+                    90deg,
+                    rgba(212, 175, 55, 0.16),
+                    rgba(212, 175, 55, 0.04)
+                ) !important;
+                color: var(--ch) !important;
+                font-family: var(--mono);
+                font-size: 11.5px;
+                font-weight: 700;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                padding: 9px 12px;
+                border-top: 1.5px solid var(--ln2);
+            }
+
+            /* Zebra striping for feature rows */
+            tbody.features-body tr.feat-row:nth-child(odd) th,
+            tbody.features-body tr.feat-row:nth-child(odd) td {
+                background: #141211;
+            }
+
+            tbody.features-body tr.feat-row:nth-child(even) th,
+            tbody.features-body tr.feat-row:nth-child(even) td {
+                background: #1b1815;
+            }
+
+            tbody.features-body tr.feat-row:hover th,
+            tbody.features-body tr.feat-row:hover td {
+                background: rgba(212, 175, 55, 0.1);
+            }
+
+            .feat-title {
+                display: block;
+                font-weight: 700;
+                color: #f3f1eb;
+                font-size: 13.5px;
+            }
+
+            .feat-desc {
+                display: block;
+                font-weight: 400;
+                color: var(--mu);
+                font-size: 12px;
+                margin-top: 2px;
+                line-height: 1.4;
+            }
+
+            .vip-pill {
+                display: inline-block;
+                margin-left: 6px;
+                padding: 1px 7px;
+                border-radius: 999px;
+                font-family: var(--mono);
+                font-size: 10px;
+                font-weight: 700;
+                letter-spacing: 0.06em;
+                color: #052e16;
+                background: #4ade80;
+                vertical-align: middle;
+            }
+
+            tbody.features-body tr.select-row th,
+            tbody.features-body tr.select-row td {
+                background: #161310;
+                padding: 12px 10px;
+            }
+
+            /* Green tick & Red dash */
+            .mark-yes {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 26px;
+                height: 26px;
+                border-radius: 50%;
+                background: rgba(34, 197, 94, 0.14);
+                border: 1px solid rgba(34, 197, 94, 0.35);
+                color: var(--c-tick);
+                font-weight: 800;
+                font-size: 14px;
+            }
+
+            .mark-no {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 26px;
+                height: 26px;
+                border-radius: 50%;
+                background: rgba(239, 68, 68, 0.12);
+                border: 1px solid rgba(248, 113, 113, 0.3);
+                color: var(--c-dash);
+                font-weight: 800;
+                font-size: 15px;
+            }
+
+            /* ==================== GRID & CARDS ==================== */
+            .cols {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+                gap: 14px;
+                align-items: stretch;
+            }
+
+            .cols-calc {
+                display: grid;
+                grid-template-columns: 1.15fr 0.85fr;
+                gap: 16px;
+                align-items: start;
+            }
+
+            .box,
+            article,
+            details {
+                border: 1px solid var(--ln);
+                background: var(--sf);
+                border-radius: 10px;
+                padding: 16px;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            details {
+                padding: 11px 15px;
+                margin-bottom: 9px;
+                transition: border-color 0.2s ease;
+            }
+
+            details[open] {
+                border-color: var(--ln2);
+                background: #161412;
+            }
+
+            summary {
+                cursor: pointer;
+                font-weight: 700;
+                color: var(--ch);
+                list-style-position: outside;
+            }
+
+            /* ==================== ADD-ON (TRADINGVIEW + AI) & LIVE CALCULATOR ==================== */
+            .addon-stack {
+                display: grid;
+                gap: 14px;
+            }
+
+            .box.ai-addon-box {
+                background: linear-gradient(
+                    155deg,
+                    rgba(147, 51, 234, 0.11),
+                    rgba(19, 17, 22, 0.96)
+                );
+                border: 1px solid rgba(192, 132, 252, 0.42);
+                box-shadow: inset 0 1px 0 rgba(216, 180, 254, 0.15);
+            }
+
+            .ai-header-row {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px;
+                margin-bottom: 4px;
+            }
+
+            .ai-header-row h3 {
+                color: #e9d5ff;
+                margin: 0;
+            }
+
+            .ai-tag {
+                font-family: var(--mono);
+                font-size: 10.5px;
+                font-weight: 700;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                padding: 3px 9px;
+                border-radius: 999px;
+                color: #f3e8ff;
+                background: rgba(168, 85, 247, 0.24);
+                border: 1px solid rgba(192, 132, 252, 0.48);
+            }
+
+            .opt {
+                display: flex;
+                gap: 10px;
+                align-items: flex-start;
+                padding: 10px 8px;
+                border-bottom: 1px solid var(--ln);
+                border-radius: 6px;
+                cursor: pointer;
+                transition: background 0.2s ease;
+            }
+
+            .opt:last-child {
+                border-bottom: 0;
+            }
+
+            .opt:hover {
+                background: rgba(212, 175, 55, 0.06);
+            }
+
+            .ai-addon-box .opt {
+                border-bottom-color: rgba(192, 132, 252, 0.2);
+            }
+
+            .ai-addon-box .opt:hover {
+                background: rgba(192, 132, 252, 0.08);
+            }
+
+            .opt b {
+                margin-left: auto;
+                white-space: nowrap;
+                color: var(--ch);
+                font-family: var(--mono);
+                font-size: 13.5px;
+            }
+
+            .ai-addon-box .opt b {
+                color: #d8b4fe;
+            }
+
+            input[type="radio"],
+            input[type="checkbox"] {
+                accent-color: var(--gold);
+                margin-top: 4px;
+                flex-shrink: 0;
+                width: 16px;
+                height: 16px;
+                cursor: pointer;
+            }
+
+            .ai-addon-box input[type="checkbox"] {
+                accent-color: #a855f7;
+            }
+
+            .qty-row {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                padding: 11px 8px 4px;
+                margin-top: 4px;
+                border-top: 1px dashed rgba(192, 132, 252, 0.3);
+            }
+
+            .qty-ctrl {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                flex-shrink: 0;
+            }
+
+            .qty-btn {
+                width: 28px;
+                height: 28px;
+                padding: 0;
+                display: inline-grid;
+                place-items: center;
+                border-radius: 6px;
+                font-family: var(--mono);
+                font-weight: 800;
+                font-size: 15px;
+            }
+
+            .qty-val {
+                min-width: 22px;
+                text-align: center;
+                font-family: var(--mono);
+                font-weight: 700;
+                color: #f3e8ff;
+            }
+
+            .addon-footnote {
+                margin-top: 10px;
+                padding: 8px 10px;
+                border-radius: 8px;
+                background: rgba(255, 255, 255, 0.03);
+                border: 1px dashed rgba(192, 132, 252, 0.3);
+                font-size: 11.5px;
+                color: #c4b5fd;
+                line-height: 1.5;
+            }
+
+            .calc-sticky {
+                position: sticky;
+                top: 84px;
+            }
+
+            .row {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 12px;
+                padding: 6px 0;
+                border-bottom: 1px solid var(--ln);
+                font-size: 14px;
+            }
+
+            .row strong {
+                text-align: right;
+                font-family: var(--mono);
+            }
+
+            .total-wrap {
+                margin: 14px 0 12px;
+                padding: 12px 14px;
+                border-radius: 10px;
+                background: rgba(34, 197, 94, 0.08);
+                border: 1px solid rgba(34, 197, 94, 0.34);
+            }
+
+            .total {
+                display: block;
+                font-family: var(--mono);
+                font-size: 1.75rem;
+                font-weight: 800;
+                color: #22c55e;
+                text-shadow: 0 0 18px rgba(34, 197, 94, 0.28);
+                line-height: 1.2;
+            }
+
+            /* ==================== SLA TIER STRIP + IN-SCOPE / OUT-SCOPE BOXES ==================== */
+            .sla-tiers {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 12px;
+                margin: 12px 0 16px;
+            }
+
+            .sla-tier-card {
+                padding: 12px 14px;
+                border-radius: 10px;
+                background: var(--sf);
+                border: 1px solid var(--ln);
+                break-inside: avoid;
+            }
+
+            .sla-tier-card.t-starter {
+                border-top: 3px solid var(--c-starter);
+            }
+            .sla-tier-card.t-growth {
+                border-top: 3px solid var(--c-growth);
+            }
+            .sla-tier-card.t-pro {
+                border-top: 3px solid var(--c-pro);
+            }
+
+            .sla-tier-top {
+                display: flex;
+                justify-content: space-between;
+                align-items: baseline;
+                gap: 8px;
+                margin-bottom: 5px;
+            }
+
+            .sla-tier-top span {
+                font-family: var(--hd);
+                font-size: 13px;
+                font-weight: 700;
+                color: #f5f1e6;
+            }
+
+            .sla-tier-top strong {
+                font-family: var(--mono);
+                font-size: 14px;
+            }
+
+            .t-starter .sla-tier-top strong {
+                color: var(--c-starter);
+            }
+            .t-growth .sla-tier-top strong {
+                color: var(--c-growth);
+            }
+            .t-pro .sla-tier-top strong {
+                color: var(--c-pro);
+            }
+
+            .sla-tier-card p {
+                margin: 0;
+                font-size: 12px;
+                color: var(--mu);
+                line-height: 1.45;
+            }
+
+            .box.sla-in {
+                background: rgba(22, 163, 74, 0.11);
+                border: 1px solid rgba(52, 211, 153, 0.42);
+                box-shadow: inset 0 1px 0 rgba(110, 231, 183, 0.16);
+            }
+
+            .box.sla-in h3 {
+                color: #4ade80;
+            }
+
+            .box.sla-out {
+                background: rgba(220, 38, 38, 0.11);
+                border: 1px solid rgba(248, 113, 113, 0.42);
+                box-shadow: inset 0 1px 0 rgba(252, 165, 165, 0.16);
+            }
+
+            .box.sla-out h3 {
+                color: #f87171;
+            }
+
+            /* ==================== PELAKSANAAN 3 FASA LOOP ANIMATION ==================== */
+            .phase-flow {
+                position: relative;
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 16px;
+                align-items: stretch;
+            }
+
+            .phase-card {
+                position: relative;
+                overflow: hidden;
+                border: 1px solid rgba(212, 175, 55, 0.24);
+                background: var(--sf);
+                border-radius: 12px;
+                padding: 18px 16px 20px;
+                transition: transform 0.35s ease;
+                animation: phasePulse 7.2s ease-in-out infinite;
+            }
+
+            .phase-card.phase-1 {
+                animation-delay: 0s;
+            }
+            .phase-card.phase-2 {
+                animation-delay: 2.4s;
+            }
+            .phase-card.phase-3 {
+                animation-delay: 4.8s;
+            }
+
+            .phase-card::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                bottom: 0;
+                height: 3.5px;
+                width: 100%;
+                background: linear-gradient(90deg, #99722a, #d4af37, #f4df9b);
+                transform-origin: left center;
+                transform: scaleX(0);
+                animation: phaseBar 7.2s ease-in-out infinite;
+            }
+
+            .phase-card.phase-1::after {
+                animation-delay: 0s;
+            }
+            .phase-card.phase-2::after {
+                animation-delay: 2.4s;
+            }
+            .phase-card.phase-3::after {
+                animation-delay: 4.8s;
+            }
+
+            .phase-card::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(
+                    120deg,
+                    transparent 20%,
+                    rgba(244, 223, 155, 0.12) 50%,
+                    transparent 80%
+                );
+                transform: translateX(-120%);
+                pointer-events: none;
+                animation: phaseSweep 7.2s ease-in-out infinite;
+            }
+
+            .phase-card.phase-1::before {
+                animation-delay: 0s;
+            }
+            .phase-card.phase-2::before {
+                animation-delay: 2.4s;
+            }
+            .phase-card.phase-3::before {
+                animation-delay: 4.8s;
+            }
+
+            .phase-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                font-family: var(--mono);
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 0.08em;
+                color: var(--ch);
+                background: rgba(212, 175, 55, 0.14);
+                border: 1px solid rgba(212, 175, 55, 0.35);
+                padding: 4px 10px;
+                border-radius: 999px;
+                margin-bottom: 10px;
+            }
+
+            .phase-dot {
+                width: 7px;
+                height: 7px;
+                border-radius: 50%;
+                background: var(--gold);
+            }
+
+            .phase-arrow {
+                position: absolute;
+                top: 18px;
+                right: 14px;
+                font-family: var(--mono);
+                font-size: 14px;
+                font-weight: 700;
+                color: rgba(244, 223, 155, 0.38);
+            }
+
+            @keyframes phasePulse {
+                0%,
+                4% {
+                    border-color: rgba(212, 175, 55, 0.24);
+                    background: #131110;
+                    transform: translateY(0);
+                    box-shadow: none;
+                }
+                10%,
+                29% {
+                    border-color: #f4df9b;
+                    background: linear-gradient(
+                        155deg,
+                        rgba(212, 175, 55, 0.18),
+                        rgba(19, 17, 16, 0.96)
+                    );
+                    transform: translateY(-5px);
+                    box-shadow: 0 14px 32px rgba(212, 175, 55, 0.18);
+                }
+                36%,
+                100% {
+                    border-color: rgba(212, 175, 55, 0.24);
+                    background: #131110;
+                    transform: translateY(0);
+                    box-shadow: none;
+                }
+            }
+
+            @keyframes phaseBar {
+                0%,
+                4% {
+                    transform: scaleX(0);
+                    opacity: 0;
+                }
+                8% {
+                    opacity: 1;
+                }
+                30% {
+                    transform: scaleX(1);
+                    opacity: 1;
+                }
+                35%,
+                100% {
+                    transform: scaleX(1);
+                    opacity: 0;
+                }
+            }
+
+            @keyframes phaseSweep {
+                0%,
+                6% {
+                    transform: translateX(-120%);
+                }
+                28% {
+                    transform: translateX(130%);
+                }
+                100% {
+                    transform: translateX(130%);
+                }
+            }
+
+            /* ==================== TERMA BAYARAN & IP (DISTINCT BOXES) ==================== */
+            .terms-grid {
+                display: grid;
+                grid-template-columns: 1.05fr 0.95fr;
+                gap: 16px;
+                align-items: stretch;
+            }
+
+            .term-payment-box {
+                background: linear-gradient(150deg, #1b1710 0%, #12100d 100%);
+                border: 1px solid rgba(244, 223, 155, 0.45);
+                border-left: 5px solid var(--gold);
+                border-radius: 12px;
+                padding: 18px 18px;
+                box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+            }
+
+            .term-payment-box h3 {
+                color: var(--ch);
+                font-size: 1.02rem;
+                margin-bottom: 12px;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .pay-steps {
+                display: grid;
+                gap: 9px;
+                margin-bottom: 12px;
+            }
+
+            .pay-step {
+                display: flex;
+                align-items: flex-start;
+                gap: 11px;
+                padding: 9px 11px;
+                border-radius: 8px;
+                background: rgba(255, 255, 255, 0.035);
+                border: 1px solid rgba(212, 175, 55, 0.22);
+            }
+
+            .pay-pct {
+                flex-shrink: 0;
+                min-width: 50px;
+                text-align: center;
+                font-family: var(--mono);
+                font-size: 12px;
+                font-weight: 800;
+                padding: 4px 6px;
+                border-radius: 6px;
+                background: linear-gradient(135deg, #b88b2c, #f4df9b);
+                color: #110e06;
+            }
+
+            .pay-note {
+                padding: 9px 12px;
+                border-radius: 8px;
+                background: rgba(212, 175, 55, 0.1);
+                border: 1px dashed rgba(244, 223, 155, 0.4);
+                font-size: 13px;
+                color: var(--ch);
+            }
+
+            .term-ip-box {
+                background: linear-gradient(150deg, #13161c 0%, #0e1015 100%);
+                border: 1px solid rgba(148, 163, 184, 0.34);
+                border-left: 5px solid #94a3b8;
+                border-radius: 12px;
+                padding: 18px 18px;
+                box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+            }
+
+            .term-ip-box h3 {
+                color: #e2e8f0;
+                font-size: 1.02rem;
+                margin-bottom: 12px;
+            }
+
+            .term-ip-box ul li strong {
+                color: #f8fafc;
+            }
+
+            /* ==================== SIGNATURE & APPROVAL ==================== */
+            .approval-checks {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px 24px;
+                padding: 12px 15px;
+                border-radius: 10px;
+                background: var(--sf);
+                border: 1px solid var(--ln);
+                margin-bottom: 14px;
+                font-size: 13.5px;
+            }
+
+            .sign {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 14px;
+            }
+
+            .line {
+                border-bottom: 1px solid var(--mu);
+                height: 38px;
+                margin-bottom: 6px;
+                font-size: 13px;
+                color: var(--mu);
+                display: flex;
+                align-items: flex-end;
+                padding-bottom: 4px;
+            }
+
+            /* ==================== FOOTER (CENTERED, SMALLER, NO UNDERLINE) ==================== */
+            .doc-footer {
+                margin-top: 30px;
+                padding-top: 18px;
+                border-top: 1px solid var(--ln);
+                text-align: center;
+                font-size: 11.5px;
+                line-height: 1.85;
+                color: var(--mu);
+            }
+
+            .doc-footer a,
+            .doc-footer .wa-inline-link {
+                color: var(--ch);
+                text-decoration: none;
+                border: 0;
+                background: transparent;
+                padding: 0;
+                font: inherit;
+                font-weight: 600;
+                cursor: pointer;
+            }
+
+            .doc-footer a:hover,
+            .doc-footer .wa-inline-link:hover {
+                color: #ffffff;
+                text-decoration: none;
+                background: transparent;
+            }
+
+            /* ==================== WHATSAPP MODAL ==================== */
+            #wa-modal {
+                display: none;
+                position: fixed;
+                inset: 0;
+                z-index: 100;
+                background: rgba(4, 4, 6, 0.82);
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
+                padding: 16px;
+                overflow: auto;
+            }
+
+            #wa-modal.open {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .modal-box {
+                width: min(490px, 100%);
+                background: linear-gradient(155deg, #1a1612, #100f12);
+                border: 1px solid var(--ln2);
+                border-radius: 14px;
+                padding: 20px;
+                box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+            }
+
+            .modal-head {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                gap: 12px;
+                margin-bottom: 12px;
+            }
+
+            .modal-head p {
+                font-size: 13px;
+                color: var(--mu);
+                margin-top: 4px;
+            }
+
+            .modal-close {
+                padding: 4px 10px;
+                font-size: 18px;
+                line-height: 1;
+            }
+
+            .field {
+                margin-top: 12px;
+            }
+
+            .field label {
+                display: block;
+                font-size: 12.5px;
+                font-weight: 600;
+                color: var(--ch);
+                margin-bottom: 5px;
+            }
+
+            #wa-form input,
+            #wa-form select {
+                width: 100%;
+                background: #0b0a0d;
+                border: 1px solid var(--ln);
+                border-radius: 8px;
+                padding: 9px 11px;
+                font-size: 14px;
+            }
+
+            #wa-form input:focus,
+            #wa-form select:focus {
+                outline: none;
+                border-color: var(--ch);
+            }
+
+            #field-wa-name .field-err {
+                display: none;
+                color: #f87171;
+                font-size: 12px;
+                margin-top: 4px;
+            }
+
+            #field-wa-name.invalid .field-err {
+                display: block;
+            }
+
+            #field-wa-name.invalid input {
+                border-color: #f87171;
+            }
+
+            #wa-preview {
+                white-space: pre-wrap;
+                font-family: var(--mono);
+                font-size: 11.5px;
+                line-height: 1.5;
+                background: rgba(255, 255, 255, 0.03);
+                border: 1px dashed var(--ln2);
+                border-radius: 8px;
+                padding: 10px;
+                margin-bottom: 14px;
+                max-height: 170px;
+                overflow-y: auto;
+            }
+
+            .modal-actions {
+                display: flex;
+                justify-content: flex-end;
+                gap: 8px;
+            }
+
+            /* ==================== RESPONSIVE (TABLET & MOBILE) ==================== */
+            @media (max-width: 860px) {
+                nav {
+                    display: none;
+                }
+                .header-actions {
+                    margin-left: auto;
+                }
+                .cols-calc,
+                .sla-tiers,
+                .phase-flow,
+                .terms-grid {
+                    grid-template-columns: 1fr;
+                }
+                .calc-sticky {
+                    position: static;
+                }
+            }
+
+            @media (max-width: 768px) {
+                /* Hide Print / PDF button on mobile view */
+                #print-btn {
+                    display: none !important;
+                }
+
+                .bar {
+                    padding: 10px 14px;
+                }
+
+                .bar img.ie-logo-img {
+                    width: 40px;
+                    height: 40px;
+                }
+
+                .brand-name {
+                    font-size: 0.98rem;
+                    letter-spacing: 0.09em;
+                }
+
+                main {
+                    padding: 20px 14px 32px;
+                }
+
+                .mode-toggle {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    width: 100%;
+                }
+
+                .mode-toggle button {
+                    padding: 9px 10px;
+                    font-size: 12px;
+                    white-space: normal;
+                    line-height: 1.25;
+                }
+
+                th,
+                td {
+                    padding: 8px 6px;
+                    font-size: 12px;
+                }
+
+                .feat-title {
+                    font-size: 12px;
+                }
+
+                .feat-desc {
+                    font-size: 11px;
+                }
+
+                .price td {
+                    font-size: 13px;
+                }
+
+                .sign {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                *,
+                *::before,
+                *::after {
+                    animation: none !important;
+                    transition-duration: 0.01ms !important;
+                }
+            }
+
+            /* ==================== CLEAN A4 PRINT / PDF STYLESHEET ==================== */
+            @page {
+                size: A4 portrait;
+                margin: 12mm 12mm 14mm 12mm;
+            }
+
+            @media print {
+                * {
+                    -webkit-print-color-adjust: exact !important;
+                    print-color-adjust: exact !important;
+                    animation: none !important;
+                    transition: none !important;
+                    box-shadow: none !important;
+                    text-shadow: none !important;
+                }
+
+                html,
+                body {
+                    background: #ffffff !important;
+                    color: #1f2937 !important;
+                    font-size: 9pt !important;
+                    line-height: 1.4 !important;
+                }
+
+                header,
+                #wa-modal,
+                .mode-switch-wrap,
+                .select-row,
+                #est-wa-btn,
+                .qty-btn,
+                button {
+                    display: none !important;
+                }
+
+                main {
+                    max-width: none !important;
+                    width: 100% !important;
+                    margin: 0 !important;
+                    padding: 0 !important;
+                }
+
+                .print-letterhead {
+                    display: flex !important;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 12px;
+                    padding-bottom: 10px;
+                    margin-bottom: 12px;
+                    border-bottom: 2px solid #99722a;
+                }
+
+                .print-lh-left {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                }
+
+                .print-lh-left img {
+                    width: 44px;
+                    height: 44px;
+                    border-radius: 50%;
+                    object-fit: contain;
+                    border: 1px solid #99722a;
+                    background: #0d0b08;
+                    padding: 2px;
+                }
+
+                .print-lh-left b {
+                    display: block;
+                    font-family: var(--hd);
+                    font-size: 14pt;
+                    letter-spacing: 0.1em;
+                    color: #7a5a1e;
+                }
+
+                .print-lh-left small {
+                    display: block;
+                    font-size: 8pt;
+                    color: #4b5563;
+                }
+
+                .print-lh-right {
+                    text-align: right;
+                    font-family: var(--mono);
+                    font-size: 8pt;
+                    color: #374151;
+                }
+
+                .print-lh-right b {
+                    display: block;
+                    color: #7a5a1e;
+                    font-size: 9pt;
+                }
+
+                h1 {
+                    font-size: 14.5pt !important;
+                    color: #111827 !important;
+                    margin-top: 2px !important;
+                }
+
+                h2 {
+                    font-size: 11pt !important;
+                    color: #111827 !important;
+                    border-bottom: 1.5px solid #b88b2c !important;
+                    margin: 14px 0 8px !important;
+                    padding-bottom: 4px !important;
+                    break-after: avoid !important;
+                    page-break-after: avoid !important;
+                }
+
+                h3 {
+                    font-size: 9.5pt !important;
+                    color: #111827 !important;
+                }
+
+                .mu {
+                    color: #4b5563 !important;
+                    font-size: 8pt !important;
+                }
+
+                dl {
+                    grid-template-columns: repeat(5, 1fr) !important;
+                    background: #d1d5db !important;
+                    border: 1px solid #d1d5db !important;
+                    margin: 8px 0 !important;
+                    break-inside: avoid;
+                }
+
+                dl div {
+                    background: #faf8f3 !important;
+                    padding: 5px 7px !important;
+                }
+
+                dt {
+                    color: #6b7280 !important;
+                    font-size: 7pt !important;
+                }
+
+                dd {
+                    color: #111827 !important;
+                    font-size: 8pt !important;
+                }
+
+                .scroll {
+                    overflow: visible !important;
+                    border: 1px solid #cbd5e1 !important;
+                    background: #ffffff !important;
+                }
+
+                table {
+                    width: 100% !important;
+                    background: #ffffff !important;
+                    font-size: 8pt !important;
+                }
+
+                thead {
+                    display: table-header-group;
+                }
+
+                tr {
+                    break-inside: avoid !important;
+                    page-break-inside: avoid !important;
+                }
+
+                th,
+                td {
+                    border: 1px solid #cbd5e1 !important;
+                    padding: 4.5px 6px !important;
+                    color: #1f2937 !important;
+                }
+
+                thead th {
+                    background: #f5efe0 !important;
+                    color: #5c4314 !important;
+                    font-size: 8.5pt !important;
+                }
+
+                .th-starter {
+                    color: #a16207 !important;
+                }
+                .th-growth {
+                    color: #0369a1 !important;
+                }
+                .th-pro {
+                    color: #15803d !important;
+                }
+
+                .rec-badge {
+                    background: #dcfce7 !important;
+                    color: #15803d !important;
+                    border: 1px solid #16a34a !important;
+                }
+
+                .rec-badge::before {
+                    background: #16a34a !important;
+                }
+
+                .price th,
+                .price td {
+                    background: #fafaf9 !important;
+                    font-size: 9pt !important;
+                }
+
+                .price td.col-starter {
+                    color: #a16207 !important;
+                }
+                .price td.col-growth {
+                    color: #0369a1 !important;
+                }
+                .price td.col-pro {
+                    color: #15803d !important;
+                }
+
+                tr.on th,
+                tr.on td {
+                    background: #fef9c3 !important;
+                }
+
+                .sub th,
+                .sub td {
+                    background: #f8fafc !important;
+                    color: #374151 !important;
+                    font-size: 7.5pt !important;
+                }
+
+                tbody.features-body tr.cat-row th {
+                    background: #f5ecd3 !important;
+                    color: #6e501b !important;
+                    font-size: 8pt !important;
+                }
+
+                tbody.features-body tr.feat-row:nth-child(odd) th,
+                tbody.features-body tr.feat-row:nth-child(odd) td {
+                    background: #ffffff !important;
+                }
+
+                tbody.features-body tr.feat-row:nth-child(even) th,
+                tbody.features-body tr.feat-row:nth-child(even) td {
+                    background: #f8fafc !important;
+                }
+
+                .feat-title {
+                    color: #111827 !important;
+                    font-size: 8.2pt !important;
+                }
+
+                .feat-desc {
+                    color: #4b5563 !important;
+                    font-size: 7.4pt !important;
+                }
+
+                .vip-pill {
+                    background: #dcfce7 !important;
+                    color: #15803d !important;
+                    border: 1px solid #16a34a !important;
+                }
+
+                .mark-yes {
+                    background: #dcfce7 !important;
+                    border-color: #16a34a !important;
+                    color: #15803d !important;
+                    width: 19px;
+                    height: 19px;
+                    font-size: 10.5px;
+                }
+
+                .mark-no {
+                    background: #fee2e2 !important;
+                    border-color: #dc2626 !important;
+                    color: #b91c1c !important;
+                    width: 19px;
+                    height: 19px;
+                    font-size: 10.5px;
+                }
+
+                .cols,
+                .cols-calc {
+                    grid-template-columns: 1fr 1fr !important;
+                    gap: 10px !important;
+                }
+
+                .calc-sticky {
+                    position: static !important;
+                }
+
+                .box,
+                article,
+                details {
+                    background: #ffffff !important;
+                    border: 1px solid #cbd5e1 !important;
+                    padding: 9px !important;
+                    break-inside: avoid !important;
+                    page-break-inside: avoid !important;
+                }
+
+                .box.ai-addon-box {
+                    background: #faf5ff !important;
+                    border: 1px solid #a855f7 !important;
+                }
+
+                .ai-header-row h3,
+                .ai-addon-box .opt b,
+                .qty-val {
+                    color: #6b21a8 !important;
+                }
+
+                .ai-tag {
+                    background: #f3e8ff !important;
+                    color: #6b21a8 !important;
+                    border-color: #a855f7 !important;
+                }
+
+                .addon-footnote {
+                    background: #ffffff !important;
+                    color: #581c87 !important;
+                    border-color: #c084fc !important;
+                }
+
+                details summary {
+                    color: #7a5a1e !important;
+                }
+
+                .opt {
+                    border-bottom-color: #e5e7eb !important;
+                    padding: 5px 2px !important;
+                }
+
+                .opt b,
+                .row strong {
+                    color: #111827 !important;
+                }
+
+                .row {
+                    border-bottom-color: #e5e7eb !important;
+                    font-size: 8pt !important;
+                }
+
+                .total-wrap {
+                    background: #ecfdf5 !important;
+                    border: 1px solid #16a34a !important;
+                    padding: 8px 10px !important;
+                }
+
+                .total {
+                    color: #15803d !important;
+                    font-size: 13.5pt !important;
+                }
+
+                .sla-tiers {
+                    grid-template-columns: repeat(3, 1fr) !important;
+                    gap: 8px !important;
+                }
+
+                .sla-tier-card {
+                    background: #fafaf9 !important;
+                    border: 1px solid #cbd5e1 !important;
+                }
+
+                .sla-tier-top span {
+                    color: #111827 !important;
+                }
+                .t-starter .sla-tier-top strong {
+                    color: #a16207 !important;
+                }
+                .t-growth .sla-tier-top strong {
+                    color: #0369a1 !important;
+                }
+                .t-pro .sla-tier-top strong {
+                    color: #15803d !important;
+                }
+
+                .box.sla-in {
+                    background: #f0fdf4 !important;
+                    border: 1px solid #16a34a !important;
+                }
+
+                .box.sla-in h3 {
+                    color: #15803d !important;
+                }
+
+                .box.sla-out {
+                    background: #fef2f2 !important;
+                    border: 1px solid #dc2626 !important;
+                }
+
+                .box.sla-out h3 {
+                    color: #b91c1c !important;
+                }
+
+                .phase-flow {
+                    grid-template-columns: repeat(3, 1fr) !important;
+                    gap: 10px !important;
+                }
+
+                .phase-card {
+                    background: #faf8f3 !important;
+                    border: 1px solid #c9a23a !important;
+                    padding: 9px !important;
+                    transform: none !important;
+                }
+
+                .phase-card::before,
+                .phase-card::after {
+                    display: none !important;
+                }
+
+                .phase-badge {
+                    background: #f5ecd3 !important;
+                    color: #7a5a1e !important;
+                    border-color: #c9a23a !important;
+                }
+
+                .terms-grid {
+                    grid-template-columns: 1fr 1fr !important;
+                    gap: 10px !important;
+                }
+
+                .term-payment-box {
+                    background: #fffbeb !important;
+                    border: 1px solid #d97706 !important;
+                    border-left: 4px solid #b45309 !important;
+                    padding: 9px !important;
+                }
+
+                .term-payment-box h3 {
+                    color: #92400e !important;
+                }
+
+                .pay-step {
+                    background: #ffffff !important;
+                    border: 1px solid #fde68a !important;
+                    padding: 6px 8px !important;
+                }
+
+                .pay-pct {
+                    background: #b45309 !important;
+                    color: #ffffff !important;
+                }
+
+                .pay-note {
+                    background: #fef3c7 !important;
+                    color: #78350f !important;
+                    border-color: #d97706 !important;
+                }
+
+                .term-ip-box {
+                    background: #f8fafc !important;
+                    border: 1px solid #94a3b8 !important;
+                    border-left: 4px solid #475569 !important;
+                    padding: 9px !important;
+                }
+
+                .term-ip-box h3,
+                .term-ip-box ul li strong {
+                    color: #0f172a !important;
+                }
+
+                .approval-checks {
+                    background: #f9fafb !important;
+                    border: 1px solid #d1d5db !important;
+                    color: #111827 !important;
+                    font-size: 8pt !important;
+                    break-inside: avoid;
+                }
+
+                .sign {
+                    grid-template-columns: 1fr 1fr !important;
+                    gap: 10px !important;
+                    break-inside: avoid !important;
+                    page-break-inside: avoid !important;
+                }
+
+                .line {
+                    border-bottom-color: #6b7280 !important;
+                    color: #4b5563 !important;
+                    height: 26px !important;
+                }
+
+                .doc-footer {
+                    border-top: 1px solid #d1d5db !important;
+                    color: #4b5563 !important;
+                    font-size: 7.5pt !important;
+                    margin-top: 12px !important;
+                    padding-top: 8px !important;
+                    break-inside: avoid;
+                }
+
+                .doc-footer a,
+                .doc-footer .wa-inline-link {
+                    color: #7a5a1e !important;
+                    text-decoration: none !important;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <div class="bar">
+                <a href="#" class="brand-wrap" aria-label="IqwanEngine">
+                    <img
+                        class="ie-logo-img"
+                        alt="Logo IqwanEngine"
+                        width="50"
+                        height="50"
+                    />
+                    <span class="brand-name">IQWANENGINE</span>
+                </a>
+                <nav aria-label="Bahagian">
+                    <a href="#ringkasan">Ringkasan</a>
+                    <a href="#modul">Modul</a>
+                    <a href="#kira">Add-On &amp; AI</a>
+                    <a href="#sla">SLA</a>
+                    <a href="#terma">Fasa &amp; Terma</a>
+                    <a href="#sah">Pengesahan</a>
+                </nav>
+                <div class="header-actions">
+                    <button type="button" id="wa-fab-btn">WhatsApp</button>
+                    <button type="button" class="solid" id="print-btn">
+                        Cetak / PDF
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- Formal Letterhead (Visible only on Print / PDF) -->
+            <div class="print-letterhead" aria-hidden="true">
+                <div class="print-lh-left">
+                    <img
+                        class="ie-logo-img"
+                        alt="Logo IqwanEngine"
+                        width="44"
+                        height="44"
+                    />
+                    <div>
+                        <b>IQWANENGINE</b>
+                        <small
+                            >MIB, AI &amp; Trading Systems Architecture</small
+                        >
+                    </div>
+                </div>
+                <div class="print-lh-right">
+                    <b>SEBUT HARGA RASMI</b>
+                    REF: IE-PA-2026-001 • 30 Dis 2026
+                </div>
+            </div>
+
+            <p class="mu">Sebut harga rasmi, sulit untuk PressAcademy</p>
+            <h1>
+                Ekosistem Website Custom, Dashboard Multi-IB, Workspace &amp;
+                Indikator TradingView
+            </h1>
+            <dl>
+                <div>
+                    <dt>No. Rujukan</dt>
+                    <dd id="meta-ref">IE-PA-2026-001</dd>
+                </div>
+                <div>
+                    <dt>Tarikh Dikeluarkan</dt>
+                    <dd>30 Dis 2026</dd>
+                </div>
+                <div>
+                    <dt>Tempoh Sah</dt>
+                    <dd>30 Hari</dd>
+                </div>
+                <div>
+                    <dt>Disediakan Untuk</dt>
+                    <dd>Ustaz Press &amp; Team PressAcademy</dd>
+                </div>
+                <div>
+                    <dt>Disediakan Oleh</dt>
+                    <dd>IqwanEngine</dd>
+                </div>
+            </dl>
+
+            <h2 id="ringkasan">Ringkasan Eksekutif &amp; Perbandingan Pakej</h2>
+            <p>
+                Pelan kejuruteraan digital bersepadu untuk menaik taraf
+                <b>pressacademy.my</b> menjadi pusat operasi rasmi komuniti
+                Ustaz Press — merangkumi laman web <i>100% custom build</i>,
+                seni bina pangkalan data berpusat, lapisan keselamatan bertaraf
+                industri, dashboard pengurusan MIB &amp; Multi-IB, integrasi API
+                VT Markets, workspace 20 e-mel korporat, borang pendaftaran
+                kelas terbina dalam serta kawalan akses indikator TradingView.
+            </p>
+
+            <div class="mode-switch-wrap">
+                <div
+                    class="mode-toggle"
+                    role="group"
+                    aria-label="Pilih mod pembayaran"
+                >
+                    <button
+                        type="button"
+                        data-mode="hybrid"
+                        aria-pressed="true"
+                    >
+                        Hybrid (Setup + Bulanan)
+                    </button>
+                    <button type="button" data-mode="full" aria-pressed="false">
+                        Full Payment (One-Time)
+                    </button>
+                </div>
+                <p class="mu" id="mode-caption"></p>
+            </div>
+
+            <div class="scroll"><table id="cmp"></table></div>
+
+            <h2 id="modul">4 Modul Teras Ekosistem</h2>
+            <div id="mods"></div>
+
+            <h2 id="kira">
+                Add-On TradingView, Modul AI &amp; Kalkulator Live
+            </h2>
+            <div class="cols-calc">
+                <div class="addon-stack">
+                    <!-- TradingView Add-On -->
+                    <div class="box">
+                        <h3>Indicator TradingView (Coding)</h3>
+                        <p class="mu">
+                            Boleh ditambah kepada Pakej Starter / Growth, atau
+                            sebagai indikator tambahan untuk Pakej Pro
+                            Ecosystem.
+                        </p>
+                        <label class="opt">
+                            <input
+                                type="radio"
+                                name="addon"
+                                value="none"
+                                checked
+                            />
+                            <span>
+                                Tiada Add-On Indikator Tambahan<br />
+                                <span class="mu"
+                                    >Skop pakej utama sahaja (Pakej Pro sudah
+                                    termasuk 1 indikator basic).</span
+                                >
+                            </span>
+                            <b>RM0</b>
+                        </label>
+                        <label class="opt">
+                            <input type="radio" name="addon" value="basic" />
+                            <span>
+                                Indikator TradingView: Asas<br />
+                                <span class="mu"
+                                    >1–2 logik standard (contoh: zon S&amp;R /
+                                    EMA / isyarat asas + panduan
+                                    Invite-Only).</span
+                                >
+                            </span>
+                            <b></b>
+                        </label>
+                        <label class="opt">
+                            <input type="radio" name="addon" value="complex" />
+                            <span>
+                                Indikator TradingView: Kompleks<br />
+                                <span class="mu"
+                                    >Fully Custom (struktur pasaran, SL/TP
+                                    automatik + alert webhook Telegram). Tiada
+                                    indikator yang sama dalam pasaran.</span
+                                >
+                            </span>
+                            <b></b>
+                        </label>
+                    </div>
+
+                    <!-- Next-Gen AI Expansion Add-Ons (Asing daripada semua pakej utama) -->
+                    <div class="box ai-addon-box">
+                        <div class="ai-header-row">
+                            <h3>
+                                Next-Gen AI Expansion Modules (Latest Brain
+                                2026)
+                            </h3>
+                            <span class="ai-tag"
+                                >ADD-ON EKSKLUSIF • LUAR PAKEJ</span
+                            >
+                        </div>
+                        <p class="mu">
+                            Modul kecerdasan buatan (AI) ini tidak termasuk
+                            dalam mana-mana pakej utama dan boleh ditambah
+                            mengikut keperluan fasa pertumbuhan PressAcademy.
+                        </p>
+
+                        <label class="opt">
+                            <input
+                                type="checkbox"
+                                name="ai_addon"
+                                value="concierge"
+                            />
+                            <span>
+                                <strong
+                                    >AI Concierge (Soal Jawab Automatik
+                                    24/7)</strong
+                                ><br />
+                                <span class="mu"
+                                    >Pembantu AI pintar terlatih dengan SOP,
+                                    FAQ, jadual kelas &amp; info broker
+                                    PressAcademy untuk melayan soalan asas ahli
+                                    24/7 di laman web / WhatsApp /
+                                    Telegram.</span
+                                >
+                            </span>
+                            <b></b>
+                        </label>
+
+                        <label class="opt">
+                            <input
+                                type="checkbox"
+                                name="ai_addon"
+                                value="analysis"
+                            />
+                            <span>
+                                <strong
+                                    >AI Market &amp; News Analysis Engine
+                                    (Automatic)</strong
+                                ><br />
+                                <span class="mu"
+                                    >Sistem ringkasan sentimen pasaran, berita
+                                    ekonomi high news &amp; nota analisis harian
+                                    berstruktur khas untuk komuniti
+                                    PressAcademy.</span
+                                >
+                            </span>
+                            <b></b>
+                        </label>
+
+                        <label class="opt">
+                            <input
+                                type="checkbox"
+                                name="ai_addon"
+                                value="trading"
+                            />
+                            <span>
+                                <strong
+                                    >AI Trading Companion &amp; Smart
+                                    Alert</strong
+                                ><br />
+                                <span class="mu"
+                                    >Integrasi coding khas bersama lapisan AI
+                                    thinking untuk saringan konteks setup,
+                                    jurnal smart trading &amp; ringkasan isyarat
+                                    ke saluran VIP (sokongan analisis &amp;
+                                    pendidikan).</span
+                                >
+                            </span>
+                            <b></b>
+                        </label>
+
+                        <div class="qty-row">
+                            <div>
+                                <strong
+                                    style="font-size: 13.5px; color: #f3e8ff"
+                                    >Tambahan Custom Landing Page IB</strong
+                                ><br />
+                                <span class="mu"
+                                    >RM450 / halaman (selepas kuota 5 IB percuma
+                                    dalam Pro Ecosystem).</span
+                                >
+                            </div>
+                            <div
+                                class="qty-ctrl"
+                                aria-label="Bilangan tambahan halaman IB"
+                            >
+                                <button
+                                    type="button"
+                                    class="qty-btn"
+                                    id="extra-ib-minus"
+                                    aria-label="Kurangkan 1 halaman IB"
+                                >
+                                    −
+                                </button>
+                                <span class="qty-val" id="extra-ib-qty">0</span>
+                                <button
+                                    type="button"
+                                    class="qty-btn"
+                                    id="extra-ib-plus"
+                                    aria-label="Tambah 1 halaman IB"
+                                >
+                                    +
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="addon-footnote">
+                            Nota Kos Pihak Ketiga: Kredit penggunaan token API
+                            AI (OpenAI / Gemini / Claude & lain-lain), WhatsApp
+                            Gateway API serta pelan storan / e-mel Workspace
+                            pihak ketiga (jika guna Google Workspace / Microsoft
+                            365 berbayar) ditanggung terus oleh pihak
+                            PressAcademy mengikut kadar penggunaan.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Calculator Box -->
+                <div class="box calc-sticky" aria-live="polite">
+                    <h3>Ringkasan Pilihan Semasa</h3>
+                    <div class="row">
+                        <span>Pakej</span><strong id="est-plan-name"></strong>
+                    </div>
+                    <div class="row">
+                        <span>Mod Pembayaran</span
+                        ><strong id="est-mode-name"></strong>
+                    </div>
+                    <div class="row">
+                        <span>Kos Pembangunan / Setup</span
+                        ><strong id="est-base-cost"></strong>
+                    </div>
+                    <div class="row">
+                        <span>Add-On TradingView</span
+                        ><strong id="est-addon-cost"></strong>
+                    </div>
+                    <div class="row">
+                        <span>Add-On AI &amp; Tambahan</span
+                        ><strong id="est-ai-cost" style="color: #d8b4fe"
+                            >RM0</strong
+                        >
+                    </div>
+                    <div class="row" id="est-monthly-row">
+                        <span>Retainer Bulanan (SLA)</span
+                        ><strong id="est-monthly"></strong>
+                    </div>
+
+                    <div class="total-wrap">
+                        <p
+                            class="mu"
+                            id="est-total-label"
+                            style="margin: 0 0 4px"
+                        ></p>
+                        <strong class="total" id="est-total-value"></strong>
+                        <p
+                            class="mu"
+                            id="est-recurring-note"
+                            style="margin: 4px 0 0"
+                        ></p>
+                    </div>
+
+                    <div class="row">
+                        <span>50% Deposit</span><strong id="ms-50"></strong>
+                    </div>
+                    <div class="row">
+                        <span>30% Demo</span><strong id="ms-30"></strong>
+                    </div>
+                    <div class="row">
+                        <span>20% Go-Live</span><strong id="ms-20"></strong>
+                    </div>
+                    <p style="margin-top: 14px">
+                        <button
+                            type="button"
+                            class="solid"
+                            id="est-wa-btn"
+                            style="width: 100%"
+                        >
+                            Sahkan &amp; Bincang di WhatsApp
+                        </button>
+                    </p>
+                </div>
+            </div>
+
+            <h2 id="sla">
+                SLA Penyelenggaraan Bulanan: RM500 – RM1,000 / Bulan
+            </h2>
+            <p class="mu">
+                Yuran bulanan Hybrid disusun mengikut tahap pakej bagi
+                memastikan kestabilan sistem, keselamatan berterusan dan
+                sempadan skop kerja yang jelas.
+            </p>
+
+            <div class="sla-tiers">
+                <div class="sla-tier-card t-starter">
+                    <div class="sla-tier-top">
+                        <span>Starter SLA</span>
+                        <strong>RM500 / bln</strong>
+                    </div>
+                    <p>
+                        Pemantauan website, auto-backup, bug fixes &amp; maks.
+                        <b>2 permintaan kecil / 2 jam</b> teknikal sebulan.
+                    </p>
+                </div>
+                <div class="sla-tier-card t-growth">
+                    <div class="sla-tier-top">
+                        <span>Growth SLA</span>
+                        <strong>RM800 / bln</strong>
+                    </div>
+                    <p>
+                        Semua Starter + pemantauan dashboard MIB &amp; sambungan
+                        API VT Markets; maks.
+                        <b>3 permintaan kecil / 4 jam</b> sebulan.
+                    </p>
+                </div>
+                <div class="sla-tier-card t-pro">
+                    <div class="sla-tier-top">
+                        <span>Pro Ecosystem SLA</span>
+                        <strong>RM1,000 / bln</strong>
+                    </div>
+                    <p>
+                        Sokongan keutamaan penuh, penyelenggaraan sambungan API
+                        VT Markets, Multi-IB &amp; Workspace, bantuan hacking
+                        attacker; maks.
+                        <b>Negotiable</b> Consider Staff.
+                    </p>
+                </div>
+            </div>
+
+            <div class="cols">
+                <div class="box sla-in">
+                    <h3>✓ Termasuk (In-Scope)</h3>
+                    <ul>
+                        <li>
+                            <span
+                                ><strong
+                                    >Pemantauan Kestabilan &amp;
+                                    Keselamatan:</strong
+                                >
+                                Semakan berkala status server, prestasi laman
+                                web, lapisan firewall/WAF dan auto-backup
+                                pangkalan data.</span
+                            >
+                        </li>
+                        <li>
+                            <span
+                                ><strong>Pembaikan Ralat (Bug Fixes):</strong>
+                                Membaiki sebarang ralat teknikal pada fungsi
+                                sedia ada yang telah diserahkan.</span
+                            >
+                        </li>
+                        <li>
+                            <span
+                                ><strong
+                                    >Penyelenggaraan API VT Markets (Pakej
+                                    Pro):</strong
+                                >
+                                Menyelenggara sambungan dan penyesuaian standard
+                                apabila terdapat kemas kini API daripada pihak
+                                broker (tertakluk pada akses API rasmi).</span
+                            >
+                        </li>
+                        <li>
+                            <span
+                                ><strong
+                                    >Pelarasan Ringan (Minor Tweaks):</strong
+                                >
+                                Kemas kini teks, tukar tarikh/sesi kelas, pautan
+                                referral atau pelarasan susun atur kecil
+                                mengikut had kuota tier (kuota tidak dibawa ke
+                                bulan berikutnya).</span
+                            >
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="box sla-out">
+                    <h3>
+                        ✕ Tidak Termasuk (Dicaj Berasingan / Sebut Harga Baru)
+                    </h3>
+                    <ul>
+                        <li>
+                            <span
+                                ><strong
+                                    >Pembinaan Fungsi / Modul Baharu:</strong
+                                >
+                                Penambahan halaman baharu, integrasi API baharu,
+                                modul AI baharu atau rombakan besar reka bentuk
+                                (major redesign).</span
+                            >
+                        </li>
+                        <li>
+                            <span
+                                ><strong>Indikator TradingView Baharu:</strong>
+                                Pembinaan Pine Script baharu atau penukaran
+                                keseluruhan logik strategi sedia ada.</span
+                            >
+                        </li>
+                        <li>
+                            <span
+                                ><strong>Tugas Operasi Harian / Admin:</strong>
+                                Kerja memasukkan data klien secara manual,
+                                melayan pertanyaan peserta di grup, atau bantuan
+                                hacking.</span
+                            >
+                        </li>
+                        <li>
+                            <span
+                                ><strong
+                                    >Kos Pihak Ketiga &amp; Rombakan
+                                    Broker:</strong
+                                >
+                                Pembaharuan domain, pelayan trafik tinggi,
+                                kredit token AI, WhatsApp API berbayar, pelan
+                                TradingView pemilik akaun, atau penutupan penuh
+                                API awam oleh pihak broker.</span
+                            >
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <dl>
+                <div>
+                    <dt>Waktu Sokongan Rasmi</dt>
+                    <dd>Isnin – Jumaat, 9:00 Pagi – 6:00 Petang</dd>
+                </div>
+                <div>
+                    <dt>Masa Respon Teknikal</dt>
+                    <dd>Dalam 24 Jam Hari Bekerja</dd>
+                </div>
+                <div>
+                    <dt>Peranan IqwanEngine</dt>
+                    <dd>
+                        System architecture &amp; Cyber & information security
+                        (Full Stack Engineer)
+                    </dd>
+                </div>
+            </dl>
+
+            <h2 id="terma">Pelaksanaan 3 Fasa</h2>
+            <div class="phase-flow">
+                <article class="phase-card phase-1">
+                    <span class="phase-arrow" aria-hidden="true">→</span>
+                    <div class="phase-badge">
+                        <span class="phase-dot" aria-hidden="true"></span>
+                        FASA 01 • RESTUCTURE
+                    </div>
+                    <h3>Website Custom, Database &amp; Keselamatan</h3>
+                    <p>
+                        Pelancaran laman web rasmi pressacademy.my, seni bina
+                        database berpusat, lapisan keselamatan Anti-Hack /
+                        Anti-DDoS, halaman template akaun trading &amp; borang
+                        pendaftaran kelas.
+                    </p>
+                </article>
+                <article class="phase-card phase-2">
+                    <span class="phase-arrow" aria-hidden="true">→</span>
+                    <div class="phase-badge">
+                        <span class="phase-dot" aria-hidden="true"></span>
+                        FASA 02 • BACK-END ARCHITECTURE
+                    </div>
+                    <h3>Dashboard Multi-IB, API &amp; Workspace</h3>
+                    <p>
+                        Pembangunan dashboard pengurusan MIB &amp; multiple IB,
+                        integrasi logik API VT Markets, modul kelas QR Check-In,
+                        5 custom landing page IB, Auto WhatsApp Admin &amp; 20
+                        e-mel korporat.
+                    </p>
+                </article>
+                <article class="phase-card phase-3">
+                    <span class="phase-arrow" aria-hidden="true">✓</span>
+                    <div class="phase-badge">
+                        <span class="phase-dot" aria-hidden="true"></span>
+                        FASA 03 • TRADINGVIEW &amp; AI
+                    </div>
+                    <h3>Indikator, Akses &amp; Back-Test System</h3>
+                    <p>
+                        Pembangunan indikator TradingView tersuai, modul rekod
+                        username Invite-Only dalam dashboard, sesi onboarding
+                        pasukan serta integrasi Add-On AI (jika dipilih).
+                    </p>
+                </article>
+            </div>
+
+            <h2>Terma Bayaran, IP &amp; Pematuhan</h2>
+            <div class="terms-grid">
+                <article class="term-payment-box">
+                    <h3>Jadual Bayaran &amp; Komitmen</h3>
+                    <div class="pay-steps">
+                        <div class="pay-step">
+                            <span class="pay-pct">50%</span>
+                            <div>
+                                <strong>Deposit Mula Kerja:</strong> Pengesahan
+                                tempahan slot &amp; permulaan pembangunan fasa
+                                pertama, perjumpaan untuk perbincangan secara
+                                menyeluruh.
+                            </div>
+                        </div>
+                        <div class="pay-step">
+                            <span class="pay-pct">30%</span>
+                            <div>
+                                <strong>Semasa Demo:</strong> Selepas
+                                pembentangan sistem di persekitaran ujian
+                                (staging & Back-Test) dan semakan fungsi di
+                                depan PressAcademy.
+                            </div>
+                        </div>
+                        <div class="pay-step">
+                            <span class="pay-pct">20%</span>
+                            <div>
+                                <strong>Sebelum Go-Live:</strong> Sebelum
+                                pelancaran rasmi di domain produksi serta sesi
+                                serahan akses sepenuhnya.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pay-note">
+                        Bagi pelan <strong>Hybrid</strong>, bil bulanan (<strong
+                            >RM500 / RM800 / RM1,000</strong
+                        >
+                        mengikut pakej) hanya bermula selepas sistem rasmi
+                        dilancarkan (Go-Live).
+                    </div>
+                </article>
+
+                <article class="term-ip-box">
+                    <h3>Hak Milik Intelek (IP) &amp; Pematuhan</h3>
+                    <ul>
+                        <li>
+                            <strong>Milik PressAcademy:</strong> Nama jenama,
+                            domain, logo, akaun e-mel korporat, pangkalan data
+                            ahli, modul kelas dan formula strategi trading
+                            eksklusif.
+                        </li>
+                        <li>
+                            <strong>Milik IqwanEngine:</strong> Rangka kod asas
+                            (core engine), seni bina sistem dashboard, komponen
+                            design dan resepi rahsia.
+                        </li>
+                        <li>
+                            <strong>Peranan Teknologi:</strong> IqwanEngine
+                            bertindak sebagai penyedia teknologi dan perisian,
+                            tidak mengurus dana pelanggan dan mengambil data
+                            klien PressAcademy.
+                        </li>
+                        <li>
+                            <strong
+                                >Integrasi Broker &amp; Pihak Ketiga:</strong
+                            >
+                            Data masa nyata API VT Markets tertakluk pada akses
+                            rasmi broker (kaedah import CSV disediakan sebagai
+                            sandaran stabil); servis pihak ketiga seperti e-mel
+                            workspace berbayar, WhatsApp Gateway &amp; kredit AI
+                            diurus atas akaun klien.
+                        </li>
+                    </ul>
+                </article>
+            </div>
+
+            <h2 id="sah">Pengesahan &amp; Kelulusan</h2>
+            <div class="approval-checks">
+                <span
+                    ><strong>Pakej:</strong> ☐ Starter &nbsp;☐ Growth &nbsp;☐
+                    Pro Ecosystem</span
+                >
+                <span
+                    ><strong>Mod Bayaran:</strong> ☐ Hybrid &nbsp;☐ Full
+                    Payment</span
+                >
+                <span
+                    ><strong>Add-On TradingView:</strong> ☐ Tiada &nbsp;☐ Asas
+                    &nbsp;☐ Kompleks</span
+                >
+                <span
+                    ><strong>Add-On AI &amp; Tambahan:</strong> ☐ AI Concierge
+                    &nbsp;☐ AI Analysis &nbsp;☐ AI Trading Companion &nbsp;☐
+                    Extra IB Page</span
+                >
+            </div>
+            <div class="sign">
+                <div class="box">
+                    <h3>Disediakan Oleh</h3>
+                    <p
+                        style="
+                            margin-bottom: 10px;
+                            color: var(--ch);
+                            font-weight: 700;
+                        "
+                    >
+                        IqwanEngine
+                    </p>
+                    <div class="line">Nama:</div>
+                    <div class="line">Tandatangan:</div>
+                    <div class="line">Tarikh:</div>
+                </div>
+                <div class="box">
+                    <h3>Diluluskan Oleh</h3>
+                    <p
+                        style="
+                            margin-bottom: 10px;
+                            color: var(--ch);
+                            font-weight: 700;
+                        "
+                    >
+                        Ustaz Press / PressAcademy
+                    </p>
+                    <div class="line">Nama:</div>
+                    <div class="line">Tandatangan:</div>
+                    <div class="line">Tarikh:</div>
+                </div>
+            </div>
+
+            <footer class="doc-footer">
+                <div>
+                    Hubungi:
+                    <button
+                        type="button"
+                        class="wa-inline-link"
+                        data-open-wa="Pertanyaan Umum Sebut Harga"
+                    >
+                        WhatsApp @IqwanEngine
+                    </button>
+                    ·
+                    <a
+                        href="https://t.me/H1Goldz"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Telegram @H1Goldz</a
+                    >
+                    ·
+                    <a
+                        href="https://instagram.com/Iqwan.Owlfx"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Instagram Iqwan.Owlfx</a
+                    >
+                    ·
+                    <a
+                        href="https://tiktok.com/@iqwan_owlfx"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >TikTok Iqwan.Owlfx</a
+                    >
+                </div>
+                <div>
+                    © 2026 Iqwan Engine. Dokumen Sebut Harga Sulit &amp; Rasmi
+                    untuk PressAcademy. REF: IE-PA-2026-001
+                </div>
+            </footer>
+        </main>
+
+        <!-- ==================== WHATSAPP NAME-REQUIRED MODAL ==================== -->
+        <div
+            class="modal-backdrop"
+            id="wa-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="wa-modal-title"
+        >
+            <div class="modal-box">
+                <div class="modal-head">
+                    <div>
+                        <h3 id="wa-modal-title">Hubungi Iqwan via WhatsApp</h3>
+                        <p>
+                            Sila masukkan nama anda terlebih dahulu untuk
+                            menjana mesej rujukan sebut harga secara automatik.
+                        </p>
+                    </div>
+                    <button
+                        type="button"
+                        class="modal-close"
+                        id="wa-close-btn"
+                        aria-label="Tutup modal"
+                    >
+                        &times;
+                    </button>
+                </div>
+
+                <form id="wa-form" novalidate>
+                    <div class="field" id="field-wa-name">
+                        <label for="wa-name-input">Nama Anda (Wajib) *</label>
+                        <input
+                            type="text"
+                            id="wa-name-input"
+                            name="name"
+                            placeholder="Contoh: Ustaz Press / Tasya (Team PressAcademy)"
+                            autocomplete="name"
+                            required
+                        />
+                        <span class="field-err"
+                            >Sila masukkan nama anda sebelum meneruskan ke
+                            WhatsApp.</span
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="wa-topic-select"
+                            >Rujukan Pakej / Pertanyaan</label
+                        >
+                        <select id="wa-topic-select" name="topic">
+                            <option
+                                value="Pakej 03: Pro Ecosystem (Ekosistem Penuh)"
+                            >
+                                Pakej 03: Pro Ecosystem (Ekosistem Penuh)
+                            </option>
+                            <option
+                                value="Pakej 02: Growth (Dashboard MIB + API)"
+                            >
+                                Pakej 02: Growth (Dashboard MIB + API)
+                            </option>
+                            <option
+                                value="Pakej 01: Starter (Website Custom + Kelas)"
+                            >
+                                Pakej 01: Starter (Website Custom + Kelas)
+                            </option>
+                            <option value="Pertanyaan Umum Sebut Harga">
+                                Pertanyaan Umum Sebut Harga
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="field" style="margin-bottom: 10px">
+                        <label>Pratonton Mesej WhatsApp</label>
+                        <div class="wa-preview" id="wa-preview"></div>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" id="wa-cancel-btn">Batal</button>
+                        <button type="submit" class="solid">
+                            Hantar ke WhatsApp
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <script>
+            (function () {
+                "use strict";
+
+                const QUOTATION_CONFIG = {
+                    logoPaths: ["./quotation/IEOriginal.webp"],
+                    whatsappPhone: "60172135172",
+                    refCode: "IE-PA-2026-001",
+                    extraIbPagePrice: 450,
+                    plans: {
+                        starter: {
+                            id: "starter",
+                            title: "Pakej 01: Starter (Website Custom + Kelas)",
+                            shortName: "Pakej 01: Starter",
+                            fullPrice: 7500,
+                            hybridSetup: 4500,
+                            hybridMonthly: 500,
+                        },
+                        growth: {
+                            id: "growth",
+                            title: "Pakej 02: Growth (Dashboard MIB + API)",
+                            shortName: "Pakej 02: Growth",
+                            fullPrice: 13500,
+                            hybridSetup: 8000,
+                            hybridMonthly: 800,
+                        },
+                        pro: {
+                            id: "pro",
+                            title: "Pakej 03: Pro Ecosystem (Ekosistem Penuh)",
+                            shortName: "Pakej 03: Pro Ecosystem",
+                            fullPrice: 23900,
+                            hybridSetup: 15000,
+                            hybridMonthly: 1000,
+                        },
+                    },
+                    addons: {
+                        none: { label: "Tiada Add-On Indikator", price: 0 },
+                        basic: {
+                            label: "Indicator TradingView (Asas)",
+                            price: 1500,
+                        },
+                        complex: {
+                            label: "Indicator TradingView (Kompleks)",
+                            price: 3500,
+                        },
+                    },
+                    aiAddons: {
+                        concierge: {
+                            label: "AI Concierge (Soal Jawab 24/7)",
+                            price: 3500,
+                        },
+                        analysis: {
+                            label: "AI Market & News Analysis Engine",
+                            price: 5500,
+                        },
+                        trading: {
+                            label: "AI Trading Companion & Smart Alert",
+                            price: 8500,
+                        },
+                    },
+                };
+
+                const ARCH_MODULES = {
+                    web: {
+                        title: "Modul 01 — Website 100% Custom, Seni Bina Database & Keselamatan",
+                        lead: "Menaik taraf pressacademy.my daripada laman penyelenggaraan kepada platform korporat serba pantas yang dibina dari asas bersama pangkalan data berpusat dan lapisan perlindungan keselamatan menyeluruh.",
+                        points: [
+                            "Reka bentuk 100% Custom Build ikut identiti jenama PressAcademy (bukan template murahan atau AI), responsif penuh di desktop & mobile.",
+                            "Pembangunan seni bina Database berpusat untuk simpanan rekod ahli, pendaftaran kelas, link IB dan log aktiviti sistem.",
+                            "Keselamatan Anti-Hack (SSL/HTTPS, sanitasi input, perlindungan SQLi/XSS & akses berperingkat) serta Anti-DDoS, Firewall (WAF) & Rate Limiting.",
+                            "Halaman khas Template Akaun Trading lengkap langkah atau step buka akaun, link referral rasmi serta sistem Auto-Backup berkala.",
+                        ],
+                        note: "Nota Teknikal: Domain, jenama & data ahli pressacademy.my kekal 100% hak milik PressAcademy.",
+                    },
+                    mib: {
+                        title: "Modul 02 — Dashboard MIB, Akses Multi-IB, API VT Markets & Workspace 20 E-mel",
+                        lead: "Pusat kawalan berkuasa tinggi bagi mengurus komuniti, rangkaian multiple IB, integrasi data broker serta identiti e-mel korporat pasukan dalam satu ekosistem.",
+                        points: [
+                            "Panel Admin MIB & Akses Multi-IB Dashboard (Pakej Pro) — setiap IB boleh log masuk ke dashboard masing-masing mengikut tahap level dan kebenaran PressAcademy.",
+                            "Penyatuan API VT Markets bagi tujuan pengesahan & pemantauan akaun mengikut akses rasmi API broker (dilengkapi dengan file import CSV).",
+                            "Penambahan Workspace & sehingga 20 E-mel Custom Email Business (contoh: admin@pressacademy.my, support@pressacademy.my, ib@pressacademy.my). Boleh dicetak pada business card.",
+                            "Pengurusan link referral setiap Sub-IB, direktori ahli berdaftar dan pengumuman komuniti secara teratur.",
+                        ],
+                        note: "Nota Teknikal: Penstrukturan pangkalan data dan peranan (role-based) membolehkan sistem ditambah ratusan IB pada masa hadapan.",
+                    },
+                    kelas: {
+                        title: "Modul 03 — Form Pendaftaran Kelas Automatik, Auto WhatsApp & Custom IB Page",
+                        lead: "Automasi penuh untuk pendaftaran kelas fizikal/online serta alat pemasaran khas bagi membantu setiap IB mengembangkan rangkaian dengan pantas.",
+                        points: [
+                            "Form pendaftaran kelas terbina terus dalam dashboard dengan kawalan had kuota automatik dan semakan wajib ID akaun trading / kod referral.",
+                            "Penjanaan senarai kehadiran automatik serta kod QR Check-In bagi melancarkan pendaftaran di lokasi kelas PressAcademy.",
+                            "Custom Landing Page eksklusif untuk setiap IB (Percuma 5 IB dalam Pakej Pro Ecosystem) lengkap pautan referral setiap IB dibawah PressAcademy.",
+                            "Sistem Auto WhatsApp Admin untuk menghantar notifikasi segera apabila ada pendaftaran kelas atau permohonan akaun baharu.",
+                        ],
+                        note: "Kelebihan Utama: Mengurangkan kerja manual admin dan menyambungkan terus data peserta kelas ke rekod ahli MIB, setiap Database direkod kan tanpa sebarang kecurian.",
+                    },
+                    tv: {
+                        title: "Modul 04 — Indikator TradingView (Coding) & Kawalan Akses Username",
+                        lead: "Bina produk khas eksklusif untuk komuniti PressAcademy melalui indikator custom dengan rekod pengurusan akses yang kemas dan berstruktur.",
+                        points: [
+                            "Pembangunan indikator Script tersuai (struktur pasaran, zon kritikal, isyarat entry/SL/TP mengikut SOP Ustaz Press).",
+                            "Penyediaan sistem alert dan sambungan webhook terus ke saluran Telegram VIP jika mahu.",
+                            "Rekod pengurusan username TradingView ahli (status aktif & tarikh tamat akses) terus di dalam dashboard MIB.",
+                            "Panduan pengurusan akses Invite-Only Script supaya hanya ahli yang sah menerima akses indikator.",
+                        ],
+                        note: "Perhatian: Langganan pelan TradingView berbayar bagi tujuan publish Invite-Only Script diurus bawah PressAcademy, dan percuma untuk klien PressAcademy.",
+                    },
+                };
+
+                function formatRM(amount) {
+                    return "RM" + Number(amount).toLocaleString("en-MY");
+                }
+
+                const SUBS = [
+                    "Pelancaran rasmi website 100% custom website bersama database, sistem keselamatan & borang pendaftaran kelas.",
+                    "Pusat operasi lengkap MIB untuk mengurus ahli, rangkaian sub-IB, integrasi logik API VT Markets & kelas QR Check-In.",
+                    "Ekosistem penuh berskala besar: Akses Multi-IB Dashboard, 5 Custom IB Landing Page percuma, 20 E-mel Workspace, Auto WhatsApp & Indikator TradingView.",
+                ];
+
+                /* ---------- Smart Logo & Favicon Loader ---------- */
+                const fallbackSvg =
+                    "data:image/svg+xml," +
+                    encodeURIComponent(
+                        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' +
+                            '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f4df9b"/><stop offset="50%" stop-color="#d4af37"/><stop offset="100%" stop-color="#7a5a1e"/></linearGradient></defs>' +
+                            '<circle cx="60" cy="60" r="56" fill="#0d0b08" stroke="url(#g)" stroke-width="5"/>' +
+                            '<circle cx="60" cy="60" r="44" fill="none" stroke="url(#g)" stroke-width="1.5" stroke-dasharray="4 4"/>' +
+                            '<text x="60" y="72" text-anchor="middle" fill="url(#g)" font-family="Georgia,serif" font-size="38" font-weight="700">I.E</text>' +
+                            "</svg>",
+                    );
+
+                document
+                    .querySelectorAll(".ie-logo-img")
+                    .forEach(function (img) {
+                        let idx = 0;
+                        function tryNext() {
+                            if (idx < QUOTATION_CONFIG.logoPaths.length) {
+                                img.src = QUOTATION_CONFIG.logoPaths[idx++];
+                            } else {
+                                img.onerror = null;
+                                img.src = fallbackSvg;
+                            }
+                        }
+                        img.onerror = tryNext;
+                        tryNext();
+                    });
+
+                const fav = document.getElementById("favicon");
+                if (fav) fav.href = QUOTATION_CONFIG.logoPaths[0];
+
+                /* ---------- State & Comparison Table Builder ---------- */
+                const state = {
+                    mode: "hybrid",
+                    selectedPlan: "pro",
+                    selectedAddon: "none",
+                    selectedAiAddons: new Set(),
+                    extraIbPages: 0,
+                };
+
+                const $ = (i) => document.getElementById(i);
+                const $$ = (q) => document.querySelectorAll(q);
+
+                const FEATURE_GROUPS = [
+                    {
+                        category:
+                            "A. Asas Website Custom, Database & Keselamatan Sistem",
+                        items: [
+                            [
+                                "Reka Bentuk Website Eksklusif (100% Custom Build)",
+                                "Antaramuka korporat pressacademy.my dibina khas mengikut identiti jenama (bukan template generik atau AI).",
+                                0,
+                            ],
+                            [
+                                "Pembangunan Seni Bina Database",
+                                "Struktur pangkalan data selamat untuk simpanan rekod ahli, pendaftaran kelas, rujukan & log sistem.",
+                                0,
+                            ],
+                            [
+                                "Lapisan Keselamatan Anti-Hack & Secure System",
+                                "Enkripsi SSL/HTTPS, anti Hijack code, perlindungan SQL Injection / XSS serta kawalan berlapis.",
+                                0,
+                            ],
+                            [
+                                "Perlindungan Anti-DDoS, Firewall (WAF) & Rate Limiting (Spamming)",
+                                "Konfigurasi penapisan trafik mencurigakan dan pencegahan serangan cyber (bot/flood).",
+                                0,
+                            ],
+                            [
+                                "Pengurusan Auto-Backup Berkala & System Hardening",
+                                "Salinan keselamatan pangkalan data berjadual bagi melindungi rekod komuniti.",
+                                0,
+                            ],
+                            [
+                                "Optimasi Kelajuan, SEO Asas (Senang ditemui di google) & Responsif Penuh",
+                                "Website ringan, View kemas dan pantas merentas Desktop, Tablet & Telefon Pintar. (All Device)",
+                                0,
+                            ],
+                            [
+                                "Halaman Template Akaun Trading & Pautan Referral IB",
+                                "Panduan pembukaan akaun broker lengkap pautan penjejakan rasmi.",
+                                0,
+                            ],
+                            [
+                                "Borang Pendaftaran Kelas & Integrasi Telegram / WhatsApp",
+                                "Borang pendaftaran kelas asas (Online / Fizikal) terus dihubungkan ke admin.",
+                                0,
+                            ],
+                        ],
+                    },
+                    {
+                        category:
+                            "B. Operasi Komuniti MIB, Sub-IB & Integrasi Broker",
+                        items: [
+                            [
+                                "Dashboard Kawalan Utama MIB (Panel Admin)",
+                                "Direktori ahli berdaftar, semakan status pengesahan akaun, statistik & pengumuman komuniti.",
+                                1,
+                            ],
+                            [
+                                "Enjin Pengurusan Rangkaian & Pautan Referral Sub-IB",
+                                "Penjanaan dan penyelarasan pautan referral setiap Sub-IB di bawah satu pusat kawalan secara automatik (MIB).",
+                                1,
+                            ],
+                            [
+                                "Integrasi Code API VT Markets",
+                                "Sambungan sistem pengesahan & data akaun mengikut akses rasmi broker (tambahan : boleh di import CSV).",
+                                1,
+                            ],
+                            [
+                                "Form Kelas Dalam Dashboard + QR Check-In",
+                                "Had kuota automatik, syarat wajib ID trading / kod referral, senarai kehadiran & kod QR kelas fizikal.",
+                                1,
+                            ],
+                        ],
+                    },
+                    {
+                        category:
+                            "C. Ekosistem Penuh Multi-IB, Workspace & Automation VIP",
+                        items: [
+                            [
+                                "Akses Multi-IB Dashboard (Ramai IB)",
+                                "Akses log masuk & paparan dashboard berasingan untuk rangkaian IB mengikut persetujuan. Setiap IB mempunyai akses sendiri",
+                                2,
+                                "VIP",
+                            ],
+                            [
+                                "Custom Landing Page Eksklusif Untuk Setiap IB (Percuma 5 IB!)",
+                                "Halaman promosi/ads personal lengkap link referral setiap IB untuk 5 IB pertama.",
+                                2,
+                                "PERCUMA 5 IB",
+                            ],
+                            [
+                                "Penambahan Workspace & 20 E-mel Custom Korporat",
+                                "Penyediaan e-mel rasmi domain seperti admin@pressacademy.my, support@pressacademy.my & sehingga 20 akaun e-mel.",
+                                2,
+                                "20 E-MEL",
+                            ],
+                            [
+                                "Sistem Automasi Auto WhatsApp Admin",
+                                "Notifikasi WhatsApp automatik terus ke Admin/peserta setiap kali pendaftaran baharu diterima.",
+                                2,
+                                "AUTO",
+                            ],
+                            [
+                                "Portal Student / Klien Eksklusif",
+                                "Ruang VIP untuk download nota SOP, E-book, modul pembelajaran & short vidio rakaman kelas.",
+                                2,
+                            ],
+                            [
+                                "1 Custom Indicator TradingView (Asas) + Rekod Username",
+                                "1 indikator Pine Script asas berserta modul kawalan akses username TradingView (Invite-Only) dalam dashboard.",
+                                2,
+                            ],
+                            [
+                                "Keutamaan 3 Fasa, Penyelenggaraan API (SLA Pro) & Onboarding",
+                                "Keutamaan pelaksanaan projek dan sesi latihan penggunaan penuh bersama pasukan PressAcademy.",
+                                2,
+                            ],
+                        ],
+                    },
+                ];
+
+                const P = Object.values(QUOTATION_CONFIG.plans);
+                const planCols = ["col-starter", "col-growth", "col-pro"];
+
+                const makeRow = (h, cells, attrs = "", usePlanColors = false) =>
+                    `<tr ${attrs}><th scope="row">${h}</th>${cells
+                        .map(
+                            (c, idx) =>
+                                `<td${usePlanColors ? ` class="${planCols[idx]}"` : ""}>${c}</td>`,
+                        )
+                        .join("")}</tr>`;
+
+                const featureRowsHtml = FEATURE_GROUPS.map((group) => {
+                    const headerRow = `<tr class="cat-row"><th colspan="4">${group.category}</th></tr>`;
+                    const itemRows = group.items
+                        .map(([title, desc, level, badge]) => {
+                            const labelHtml =
+                                `<span class="feat-title">${title}${
+                                    badge
+                                        ? `<span class="vip-pill">${badge}</span>`
+                                        : ""
+                                }</span>` +
+                                `<span class="feat-desc">${desc}</span>`;
+                            return makeRow(
+                                labelHtml,
+                                [0, 1, 2].map((i) =>
+                                    i >= level
+                                        ? '<span class="mark-yes" aria-label="Termasuk">✓</span>'
+                                        : '<span class="mark-no" aria-label="Tidak termasuk">—</span>',
+                                ),
+                                'class="feat-row"',
+                            );
+                        })
+                        .join("");
+                    return headerRow + itemRows;
+                }).join("");
+
+                $("cmp").innerHTML =
+                    `<thead><tr>` +
+                    `<th>Item &amp; Skop Kejuruteraan</th>` +
+                    `<th class="th-starter">Starter</th>` +
+                    `<th class="th-growth">Growth</th>` +
+                    `<th class="th-pro">Pro Ecosystem<br><span class="rec-badge">Disyorkan</span></th>` +
+                    `</tr></thead>` +
+                    `<tbody class="price">` +
+                    makeRow(
+                        "Hybrid: Setup",
+                        P.map((p) => formatRM(p.hybridSetup)),
+                        'data-row="hybrid"',
+                        true,
+                    ) +
+                    makeRow(
+                        "Hybrid: Bulanan (SLA)",
+                        P.map((p) => formatRM(p.hybridMonthly) + " / bln"),
+                        'data-row="hybrid"',
+                        true,
+                    ) +
+                    makeRow(
+                        "Full Payment (Sekali)",
+                        P.map((p) => formatRM(p.fullPrice)),
+                        'data-row="full"',
+                        true,
+                    ) +
+                    `</tbody>` +
+                    `<tbody class="sub">` +
+                    makeRow("Sesuai Untuk", SUBS) +
+                    `</tbody>` +
+                    `<tbody class="features-body">` +
+                    featureRowsHtml +
+                    makeRow(
+                        "Pilih Pakej",
+                        P.map(
+                            (p) =>
+                                `<button type="button" data-select-plan="${p.id}"></button>`,
+                        ),
+                        'class="select-row"',
+                    ) +
+                    `</tbody>`;
+
+                $("mods").innerHTML = Object.values(ARCH_MODULES)
+                    .map(
+                        (m) =>
+                            `<details><summary>${m.title}</summary><p>${m.lead}</p><ul>${m.points
+                                .map((x) => `<li>${x}</li>`)
+                                .join(
+                                    "",
+                                )}</ul><p class="mu">${m.note}</p></details>`,
+                    )
+                    .join("");
+
+                $$("input[name=addon]").forEach((r) => {
+                    const a = QUOTATION_CONFIG.addons[r.value];
+                    if (a.price) {
+                        r.parentNode.querySelector("b").textContent =
+                            "+ " + formatRM(a.price);
+                    }
+                    r.onchange = () => {
+                        state.selectedAddon = r.value;
+                        updatePricingUI();
+                    };
+                });
+
+                $$("input[name=ai_addon]").forEach((cb) => {
+                    const a = QUOTATION_CONFIG.aiAddons[cb.value];
+                    if (a && a.price) {
+                        cb.parentNode.querySelector("b").textContent =
+                            "+ " + formatRM(a.price);
+                    }
+                    cb.onchange = () => {
+                        if (cb.checked) {
+                            state.selectedAiAddons.add(cb.value);
+                        } else {
+                            state.selectedAiAddons.delete(cb.value);
+                        }
+                        updatePricingUI();
+                    };
+                });
+
+                $("extra-ib-minus").onclick = () => {
+                    if (state.extraIbPages > 0) {
+                        state.extraIbPages--;
+                        updatePricingUI();
+                    }
+                };
+                $("extra-ib-plus").onclick = () => {
+                    if (state.extraIbPages < 50) {
+                        state.extraIbPages++;
+                        updatePricingUI();
+                    }
+                };
+
+                function getAiAndExtrasTotal() {
+                    let sum = 0;
+                    state.selectedAiAddons.forEach((k) => {
+                        const item = QUOTATION_CONFIG.aiAddons[k];
+                        if (item) sum += item.price;
+                    });
+                    sum +=
+                        state.extraIbPages * QUOTATION_CONFIG.extraIbPagePrice;
+                    return sum;
+                }
+
+                function updatePricingUI() {
+                    const h = state.mode === "hybrid";
+                    const p = QUOTATION_CONFIG.plans[state.selectedPlan];
+                    const a = QUOTATION_CONFIG.addons[state.selectedAddon];
+                    const aiTotal = getAiAndExtrasTotal();
+                    const base = h ? p.hybridSetup : p.fullPrice;
+                    const monthlyText = formatRM(p.hybridMonthly);
+                    const t = base + a.price + aiTotal;
+                    const d = Math.round(t * 0.5);
+                    const m = Math.round(t * 0.3);
+
+                    $("extra-ib-qty").textContent = String(state.extraIbPages);
+
+                    $$("[data-mode]").forEach((b) =>
+                        b.setAttribute(
+                            "aria-pressed",
+                            String(b.dataset.mode === state.mode),
+                        ),
+                    );
+
+                    $$("[data-row]").forEach((r) =>
+                        r.classList.toggle("on", r.dataset.row === state.mode),
+                    );
+
+                    $$("[data-select-plan]").forEach((b) => {
+                        const on = b.dataset.selectPlan === state.selectedPlan;
+                        b.textContent = on ? "Dipilih ✓" : "Pilih";
+                        b.setAttribute("aria-pressed", String(on));
+                    });
+
+                    $("mode-caption").textContent = h
+                        ? "Mod Hybrid: yuran setup permulaan lebih ringan + penyelenggaraan SLA mengikut pakej (Starter RM500 / Growth RM800 / Pro Ecosystem RM1,000 sebulan)."
+                        : "Mod Full Payment: bayaran sekali gus secara berperingkat (50% / 30% / 20%) tanpa komitmen bulanan wajib. Penyelenggaraan bulanan kekal sebagai pilihan.";
+
+                    const set = (i, v) => ($(i).textContent = v);
+                    set("est-plan-name", p.shortName);
+                    set(
+                        "est-mode-name",
+                        h
+                            ? "Hybrid (Setup + Bulanan)"
+                            : "Full Payment (One-Time)",
+                    );
+                    set("est-base-cost", formatRM(base));
+                    set(
+                        "est-addon-cost",
+                        a.price ? "+ " + formatRM(a.price) : "RM0",
+                    );
+                    set(
+                        "est-ai-cost",
+                        aiTotal ? "+ " + formatRM(aiTotal) : "RM0",
+                    );
+                    set("est-monthly", monthlyText + " / bulan");
+                    $("est-monthly-row").style.display = h ? "" : "none";
+                    set(
+                        "est-total-label",
+                        h
+                            ? "Jumlah Permulaan (Setup + Add-On)"
+                            : "Jumlah Pelaburan (One-Time)",
+                    );
+                    set("est-total-value", formatRM(t));
+                    set(
+                        "est-recurring-note",
+                        h
+                            ? `Diikuti ${monthlyText}/bulan (${p.shortName}) selepas sistem live`
+                            : "Bayaran berperingkat mengikut 3 milestone projek",
+                    );
+                    set("ms-50", formatRM(d));
+                    set("ms-30", formatRM(m));
+                    set("ms-20", formatRM(t - d - m));
+                }
+
+                $$("[data-mode]").forEach(
+                    (b) =>
+                        (b.onclick = () => {
+                            state.mode = b.dataset.mode;
+                            updatePricingUI();
+                        }),
+                );
+
+                $$("[data-select-plan]").forEach(
+                    (b) =>
+                        (b.onclick = () => {
+                            state.selectedPlan = b.dataset.selectPlan;
+                            updatePricingUI();
+                        }),
+                );
+
+                updatePricingUI();
+
+                /* ---------- Print Logic (Expand All Details Cleanly) ---------- */
+                let wasOpen = [];
+                function preparePrint() {
+                    wasOpen = [...$$("details")].map((d) => d.open);
+                    $$("details").forEach((d) => (d.open = true));
+                }
+                function restoreAfterPrint() {
+                    if (wasOpen.length) {
+                        $$("details").forEach(
+                            (d, i) => (d.open = Boolean(wasOpen[i])),
+                        );
+                    }
+                }
+                window.addEventListener("beforeprint", preparePrint);
+                window.addEventListener("afterprint", restoreAfterPrint);
+                $("print-btn").onclick = () => {
+                    preparePrint();
+                    setTimeout(() => window.print(), 60);
+                };
+
+                /* ---------- WhatsApp Modal (Wajib Isi Nama) ---------- */
+                const waModal = $("wa-modal");
+                const waForm = $("wa-form");
+                const waNameInput = $("wa-name-input");
+                const waFieldName = $("field-wa-name");
+                const waTopicSelect = $("wa-topic-select");
+                const waPreview = $("wa-preview");
+                const waCloseBtn = $("wa-close-btn");
+                const waCancelBtn = $("wa-cancel-btn");
+
+                function buildWhatsAppMessage() {
+                    const rawName = waNameInput.value.trim();
+                    const displayName = rawName || "{{Nama Anda}}";
+                    const topic = waTopicSelect.value;
+
+                    let msg =
+                        "Hai Iqwan, saya " +
+                        displayName +
+                        ", saya nak tanya berkenaan quotation yang anda telah berikan.";
+
+                    if (topic !== "Pertanyaan Umum Sebut Harga") {
+                        const isHybrid = state.mode === "hybrid";
+                        const matchedPlanKey =
+                            Object.keys(QUOTATION_CONFIG.plans).find(
+                                function (k) {
+                                    return (
+                                        QUOTATION_CONFIG.plans[k].title ===
+                                        topic
+                                    );
+                                },
+                            ) || state.selectedPlan;
+                        const plan = QUOTATION_CONFIG.plans[matchedPlanKey];
+                        const addon =
+                            QUOTATION_CONFIG.addons[state.selectedAddon];
+                        const aiTotal = getAiAndExtrasTotal();
+                        const baseCost = isHybrid
+                            ? plan.hybridSetup
+                            : plan.fullPrice;
+                        const totalUpfront = baseCost + addon.price + aiTotal;
+                        const monthlyStr = formatRM(plan.hybridMonthly);
+
+                        const extrasList = [];
+                        state.selectedAiAddons.forEach((k) => {
+                            const item = QUOTATION_CONFIG.aiAddons[k];
+                            if (item) {
+                                extrasList.push(
+                                    item.label +
+                                        " (+" +
+                                        formatRM(item.price) +
+                                        ")",
+                                );
+                            }
+                        });
+                        if (state.extraIbPages > 0) {
+                            extrasList.push(
+                                state.extraIbPages +
+                                    "x Extra Custom IB Landing Page (+" +
+                                    formatRM(
+                                        state.extraIbPages *
+                                            QUOTATION_CONFIG.extraIbPagePrice,
+                                    ) +
+                                    ")",
+                            );
+                        }
+
+                        msg +=
+                            "\n\n────────────────────" +
+                            "\nRujukan: " +
+                            QUOTATION_CONFIG.refCode +
+                            "\nPilihan Pakej: " +
+                            plan.title +
+                            "\nMod Bayaran: " +
+                            (isHybrid
+                                ? "Hybrid (Setup + Bulanan " +
+                                  monthlyStr +
+                                  "/bln)"
+                                : "Full Payment (One-Time)") +
+                            (addon.price > 0
+                                ? "\nAdd-On TradingView: " +
+                                  addon.label +
+                                  " (+" +
+                                  formatRM(addon.price) +
+                                  ")"
+                                : "") +
+                            (extrasList.length > 0
+                                ? "\nAdd-On AI & Tambahan:\n• " +
+                                  extrasList.join("\n• ")
+                                : "") +
+                            "\nAnggaran Permulaan: " +
+                            formatRM(totalUpfront) +
+                            (isHybrid ? " + " + monthlyStr + "/bulan" : "") +
+                            "\n────────────────────";
+                    } else {
+                        msg +=
+                            "\n\n(Rujukan Sebut Harga: " +
+                            QUOTATION_CONFIG.refCode +
+                            " — PressAcademy)";
+                    }
+
+                    return msg;
+                }
+
+                function refreshWaPreview() {
+                    waPreview.textContent = buildWhatsAppMessage();
+                }
+
+                function openWaModal(topicTitle) {
+                    if (topicTitle) {
+                        waTopicSelect.value = topicTitle;
+                    }
+                    waFieldName.classList.remove("invalid");
+                    refreshWaPreview();
+                    waModal.classList.add("open");
+                    setTimeout(function () {
+                        waNameInput.focus();
+                    }, 120);
+                }
+
+                function closeWaModal() {
+                    waModal.classList.remove("open");
+                }
+
+                document
+                    .querySelectorAll("[data-open-wa]")
+                    .forEach(function (btn) {
+                        btn.addEventListener("click", function () {
+                            openWaModal(btn.dataset.openWa);
+                        });
+                    });
+
+                $("est-wa-btn").addEventListener("click", function () {
+                    openWaModal(
+                        QUOTATION_CONFIG.plans[state.selectedPlan].title,
+                    );
+                });
+
+                $("wa-fab-btn").addEventListener("click", function () {
+                    openWaModal(
+                        QUOTATION_CONFIG.plans[state.selectedPlan].title,
+                    );
+                });
+
+                waCloseBtn.addEventListener("click", closeWaModal);
+                waCancelBtn.addEventListener("click", closeWaModal);
+                waModal.addEventListener("click", function (e) {
+                    if (e.target === waModal) closeWaModal();
+                });
+                document.addEventListener("keydown", function (e) {
+                    if (
+                        e.key === "Escape" &&
+                        waModal.classList.contains("open")
+                    ) {
+                        closeWaModal();
+                    }
+                });
+
+                waNameInput.addEventListener("input", function () {
+                    waFieldName.classList.remove("invalid");
+                    refreshWaPreview();
+                });
+                waTopicSelect.addEventListener("change", refreshWaPreview);
+
+                waForm.addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    const nameVal = waNameInput.value.trim();
+                    if (nameVal.length < 2) {
+                        waFieldName.classList.add("invalid");
+                        waNameInput.focus();
+                        return;
+                    }
+                    const finalMsg = buildWhatsAppMessage();
+                    const url =
+                        "https://wa.me/" +
+                        QUOTATION_CONFIG.whatsappPhone +
+                        "?text=" +
+                        encodeURIComponent(finalMsg);
+                    window.open(url, "_blank", "noopener,noreferrer");
+                    closeWaModal();
+                });
+            })();
+        </script>
+    </body>
+</html>
