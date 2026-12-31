@@ -1217,6 +1217,43 @@
                 gap: 14px;
             }
 
+            .engine-link {
+                display: inline-block;
+                font-weight: 700;
+                text-decoration: none;
+                background: linear-gradient(
+                    90deg,
+                    #d4af37 0%,
+                    #fff3c4 25%,
+                    #a67c24 50%,
+                    #fff3c4 75%,
+                    #d4af37 100%
+                );
+                background-size: 240% auto;
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+                filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.3));
+                animation: engineShimmer 3.2s linear infinite;
+                transition:
+                    filter 0.2s,
+                    transform 0.2s;
+            }
+
+            .engine-link:hover {
+                filter: drop-shadow(0 0 14px rgba(244, 223, 155, 0.7));
+                transform: translateY(-1px);
+            }
+
+            @keyframes engineShimmer {
+                0% {
+                    background-position: 0% center;
+                }
+                100% {
+                    background-position: 240% center;
+                }
+            }
+
             .line {
                 border-bottom: 1px solid var(--mu);
                 height: 38px;
@@ -1598,6 +1635,13 @@
                 dd {
                     color: #111827 !important;
                     font-size: 8pt !important;
+                }
+
+                .engine-link {
+                    background: none !important;
+                    -webkit-text-fill-color: #8a6a1a !important;
+                    color: #8a6a1a !important;
+                    filter: none !important;
                 }
 
                 .scroll {
@@ -2206,7 +2250,15 @@
                 </div>
                 <div>
                     <dt>Disediakan Oleh</dt>
-                    <dd>IqwanEngine</dd>
+                    <dd>
+                        <a
+                            class="engine-link"
+                            href="https://iqwanengine.github.io/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            >IqwanEngine</a
+                        >
+                    </dd>
                 </div>
             </dl>
 
@@ -2800,7 +2852,13 @@
                             font-weight: 700;
                         "
                     >
-                        IqwanEngine
+                        <a
+                            class="engine-link"
+                            href="https://iqwanengine.github.io/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            >IqwanEngine</a
+                        >
                     </p>
                     <div class="line">Nama:</div>
                     <div class="line">Tandatangan:</div>
